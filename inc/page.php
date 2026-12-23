@@ -80,3 +80,13 @@ function lc_share($text) {
 	foreach ($tags as $k => $v) if ((string) $v !== '') echo '<meta property="' . $k . '" content="' . esc_attr($v) . "\">\n";
 	echo "<meta name=\"twitter:card\" content=\"summary_large_image\">\n";
 }
+
+/* ---------- Faster first view ---------- */
+// The font starts loading at once, so the first text never shows in another font
+add_action('wp_head', function () { echo '<link rel="preload" as="font" type="font/woff2" crossorigin href="' . esc_url(get_theme_file_uri('assets/fonts/familjen-grotesk-latin-wght-normal.woff2')) . "\">\n"; }, 1);
+// Phones and computers draw emojis themselves, so the extra script and styles of WordPress aren't needed
+add_action('init', function () {
+	foreach (['wp_head', 'embed_head', 'wp_print_footer_scripts'] as $h) if (($n = has_action($h, 'print_emoji_detection_script')) !== false) remove_action($h, 'print_emoji_detection_script', $n);
+	remove_action('wp_enqueue_scripts', 'wp_enqueue_emoji_styles'); remove_action('wp_print_styles', 'print_emoji_styles');
+	add_filter('emoji_svg_url', '__return_false');
+});
