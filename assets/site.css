@@ -2269,6 +2269,10 @@ button, input:where([type="button"], [type="reset"], [type="submit"]) {
     margin-top: calc(var(--spacing) * 9);
   }
 
+  .lg\:mb-10 {
+    margin-bottom: calc(var(--spacing) * 10);
+  }
+
   .lg\:mb-12 {
     margin-bottom: calc(var(--spacing) * 12);
   }

@@ -40,11 +40,11 @@ function lc_schema() {
 	/* ----- Fill-in template of a lesson ----- */
 	'lesson-info' => ['Lesson: title and card', 'Used on the lesson page, the lesson list and the homepage', 'identification-badge', 'tone' => 'pink', 'only' => 'lesson', 'fields' => [
 		['title', 't', 'Title of the lesson'], ['icon', 'i', 'Icon', '', 'chalkboard-teacher'], ['group', 't', 'For which students', 'For example: Car mechanics'], ['aim', 'T', 'What students do', 'One sentence. Also on the card']]],
-	'lesson-plan' => ['Lesson: minute by minute', 'The plan, what you need and the sentences to take away', 'timer', 'tone' => 'paper', 'only' => 'lesson', 'fields' => [
+	'lesson-plan' => ['Lesson: minute by minute', 'The steps, what you use and the sentences to take away', 'timer', 'tone' => 'paper', 'only' => 'lesson', 'fields' => [
 		['why', 'T', 'Why it works', 'One sentence'],
 		['steps', 'l', 'Steps', 'step', 'quiet' => true,
 			'fields' => [['min', 'n', 'Minutes', '', 10], ['skill', 'o', 'Skill', '', 'speak', 'options' => $skills], ['icon', 'i', 'Icon', '', 'chats-circle'], ['title', 't', 'Name of the step'], ['text', 'T', 'What happens']]],
-		['needs', 'l', 'What you need', 'item', 'fields' => [['text', 't', 'Item']]],
+		['needs', 'l', 'What you use', 'item', 'fields' => [['text', 't', 'Item']]],
 		['phrases', 'l', 'Sentences to take away', 'sentence', 'fields' => [['text', 't', 'English sentence']]]]],
 
 	/* ----- Fill-in template of an article ----- */

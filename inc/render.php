@@ -88,9 +88,9 @@ function lc_time($steps, $names = true) {
 	}
 	return $h . '</ul>';
 }
-function lc_legend($keys) {
+function lc_legend($keys, $space = 'mt-4') {
 	$h = ''; foreach (LC_SKILLS as $k => $s) if (in_array($k, $keys, true)) $h .= "<li class=\"flex items-center gap-2\"><span class=\"size-4 $s[3]\"></span>" . lc_two($s[1], $s[2]) . '</li>';
-	return "<ul class=\"mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-base\">$h</ul>";
+	return "<ul class=\"$space flex flex-wrap gap-x-5 gap-y-1.5 text-base\">$h</ul>";
 }
 // $top: the list starts right under the page title, so its titles are second-level headings and the first has no line above it
 function lc_post_rows($posts, $top = false) {
@@ -207,7 +207,7 @@ function lc_block_lesson_list($a) {
 	[$list, $at, $last] = lc_page_of(lc_items('lesson'), $a['count']); $h = ''; $keys = [];
 	foreach ($list as $x) { $d = lc_data($x); $keys = array_merge($keys, array_column($d['steps'], 'skill'));
 		$h .= '<a href="' . esc_url($d['url']) . '" data-card class="group block border-t-3 border-line py-7 lg:py-9 last:pb-0 first:border-t-0 first:pt-0"><div class="mb-5 grid gap-x-12 gap-y-3 md:grid-cols-12"><div class="flex items-center gap-5 md:col-span-5">' . lc_icon($d['icon'], 'size-16 lg:size-20 text-rose') . '<div><h2 class="' . LC_H3 . ' decoration-2 underline-offset-4 group-hover:underline">' . lc_t($d, 'title') . '</h2><p class="mt-1">' . lc_t($d, 'group') . '</p></div></div><p class="max-w-xl self-center text-pretty md:col-span-7">' . lc_t($d, 'text') . '</p></div>' . lc_time($d['steps']) . '</a>'; }
-	return lc_band($a, $h ? "<div>$h</div>" . lc_legend($keys) . lc_pager($at, $last, 'mt-10 border-line') : lc_empty('The first lessons are on their way.', 'De eerste lessen komen eraan.'));
+	return lc_band($a, $h ? lc_legend($keys, 'mb-8 lg:mb-10') . "<div>$h</div>" . lc_pager($at, $last, 'mt-10 border-line') : lc_empty('The first lessons are on their way.', 'De eerste lessen komen eraan.'));
 }
 function lc_block_article_list($a) {
 	[$list, $at, $last] = lc_page_of(lc_items('post'), $a['count']);
@@ -227,7 +227,7 @@ function lc_block_lesson_plan($a) {
 	foreach ($a['steps'] as $p) $h .= '<li class="group grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 border-t border-line py-5 md:grid-cols-12 md:items-center md:gap-x-6"><b class="row-span-2 w-20 self-start px-3 py-2 text-xl leading-tight md:row-span-1 md:col-span-1 md:w-auto md:self-center ' . (LC_SKILLS[$p['skill'] ?? 'speak'] ?? LC_SKILLS['speak'])[3] . '"><span class="text-2xl">' . (int) ($p['min'] ?? 10) . '</span> min</b><h3 class="flex items-center gap-3 text-2xl leading-tight font-bold tracking-tight md:col-span-5 lg:col-span-4">' . lc_icon($p['icon'] ?? 'chats-circle', 'size-10') . '<span>' . lc_t($p, 'title') . '</span></h3><p class="col-start-2 max-w-2xl text-pretty md:col-span-6 md:col-start-auto lg:col-span-7">' . lc_t($p, 'text') . '</p></li>';
 	$h .= '</ol>'; $cols = ''; $li = '';
 	foreach ($a['needs'] as $m) $li .= '<li class="border-t border-line py-3.5">' . lc_t($m, 'text') . '</li>';
-	if ($li) $cols .= '<div>' . lc_h3('toolbox', lc_two('What you need', 'Wat je nodig hebt')) . "<ul>$li</ul></div>";
+	if ($li) $cols .= '<div>' . lc_h3('toolbox', lc_two('What I use', 'Wat ik gebruik')) . "<ul>$li</ul></div>";
 	$li = ''; foreach ($a['phrases'] as $m) $li .= '<li class="border-t border-line py-3.5 text-xl leading-snug font-medium">' . lc_t($m, 'text') . '</li>';
 	if ($li) $cols .= '<div>' . lc_h3('chats-circle', lc_two('Sentences to take away', 'Zinnen om mee te nemen')) . "<ul lang=\"en\">$li</ul></div>";
 	return lc_band($a, $h . ($cols ? '<div class="' . LC_COLS . "\">$cols</div>" : ''));

@@ -19,6 +19,10 @@ Icons: Phosphor Icons, MIT licence (icons/LICENSE.txt). Font: Familjen Grotesk, 
 
 == Changelog ==
 
+= 1.4.2 =
+* Lessons are presented as examples of how you work. A button on the Dashboard updates the sentences on your pages.
+* The explanation of the lesson colours comes before the first lesson.
+
 = 1.4.1 =
 * The page not found page fills the whole screen.
 

@@ -91,3 +91,32 @@ add_action('wp_dashboard_setup', function () {
 		echo '</ul><p>Theme version ' . esc_html(wp_get_theme()->get('Version')) . '</p>' . lc_form('lc_hide', 'Everything is mine now, hide this', '');
 	}, null, null, 'normal', 'high');
 });
+
+/* ---------- Better sentences for texts that came with the theme ---------- */
+// Your pages live in WordPress, so an update can't change them by itself. This replaces only sentences that are still exactly as they came
+const LC_NEW_TEXTS = [
+	'See all lessons, minute by minute' => 'See how I build a lesson',
+	'Bekijk alle lessen van minuut tot minuut' => 'Bekijk hoe ik een les opbouw',
+	'Lessons, minute by minute' => 'What my lessons look like',
+	'Lessen, van minuut tot minuut' => 'Zo zien mijn lessen eruit',
+	'English lessons built around the work my students are training for. Open one for the full plan.' => 'A few examples, built around the work my students are training for. Each bar shows how I divide the time.',
+	'Engelse lessen rond het werk waarvoor mijn studenten leren. Open er een voor het hele plan.' => 'Een paar voorbeelden, rond het werk waarvoor mijn studenten leren. Elke balk laat zien hoe ik de tijd verdeel.',
+	'See the full lesson plan' => 'See how that lesson is built',
+	'Bekijk het hele lesplan' => 'Bekijk hoe die les is opgebouwd',
+];
+function lc_old_texts() {
+	return array_filter(get_posts((lc_poly() ? ['lang' => ''] : []) + ['post_type' => ['page', 'post'], 'post_status' => ['publish', 'draft', 'private', 'pending', 'future'], 'numberposts' => -1]), fn($p) => strtr($p->post_content, LC_NEW_TEXTS) !== $p->post_content);
+}
+add_action('admin_post_lc_texts', function () {
+	check_admin_referer('lc_texts'); if (!current_user_can('manage_options')) wp_die('You need to be an administrator for this.');
+	$n = 0; foreach (lc_old_texts() as $p) if (wp_update_post(wp_slash(['ID' => $p->ID, 'post_content' => strtr($p->post_content, LC_NEW_TEXTS)]))) $n++;
+	update_option('lc_texts', 1); wp_safe_redirect(add_query_arg('lc_texts', $n, admin_url())); exit;
+});
+add_action('admin_post_lc_texts_keep', function () { check_admin_referer('lc_texts_keep'); if (current_user_can('manage_options')) update_option('lc_texts', 1); wp_safe_redirect(admin_url()); exit; });
+add_action('admin_notices', function () {
+	if (!current_user_can('manage_options') || get_current_screen()->id !== 'dashboard') return;
+	if (isset($_GET['lc_texts'])) { echo '<div class="notice notice-success"><p>Done. The new sentences are on ' . (int) $_GET['lc_texts'] . ' pages and articles.</p></div>'; return; }
+	if (get_option('lc_texts') || !get_option('lc_ready')) return;
+	if (!lc_old_texts()) { update_option('lc_texts', 1); return; }
+	echo '<div class="notice notice-info"><p><strong>New sentences about your lessons.</strong> They present your lessons as examples of how you work, not as full plans. Only sentences you haven’t changed yourself are replaced, in English and Dutch.</p><div style="display:flex;gap:12px">' . lc_form('lc_texts', 'Use the new sentences', 'button-primary') . lc_form('lc_texts_keep', 'Keep the old ones', '') . '</div></div>';
+});
