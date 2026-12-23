@@ -18,6 +18,9 @@ Icons: Phosphor Icons, MIT licence (icons/LICENSE.txt). Font: Familjen Grotesk, 
 
 == Changelog ==
 
+= 1.1.2 =
+* The lesson timeline comes in block by block, with a short pause between the blocks.
+
 = 1.1.1 =
 * The Dashboard list "Still to make your own" shows the version of the theme.
 

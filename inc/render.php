@@ -72,14 +72,16 @@ function lc_head($a, $tone, $intro, $icon, $back = null) {
 	return lc_band($a, '<div class="grid items-center gap-x-8 md:gap-x-12 lg:gap-x-20 gap-y-5 sm:grid-cols-[1fr_auto]"><div>' . ($back ? '<a class="mb-2.5 inline-flex min-h-11 items-center ' . LC_LINK . '" href="' . esc_url($back[0]) . "\">$back[1]</a>" : '')
 		. '<h1 class="max-w-3xl text-4xl sm:text-5xl lg:text-6xl leading-none outline-none ' . LC_H . '">' . lc_t($a, 'title') . '</h1>' . $intro . '</div><span id="lc-head" class="max-sm:-order-1">' . lc_icon($icon, 'head-icon -ml-2 size-20 sm:ml-0 sm:size-32 lg:size-44') . '</span></div>', ['head' => true, 'tone' => $tone]);
 }
-// Lesson timeline: as long as the minutes, stacked on small screens and side by side on wide ones
+// Lesson timeline: as long as the minutes, stacked on small screens and side by side on wide ones.
+// The blocks slide in one by one (longer blocks take a little longer), with a pause of 0.15 seconds in between
 function lc_time($steps, $names = true) {
 	$at = 0; $h = '<ul data-time data-wait class="group/time flex gap-0.5 text-wine">';
 	foreach ($steps as $p) {
 		$m = max(1, (int) ($p['min'] ?? 10)); $k = LC_SKILLS[$p['skill'] ?? 'speak'] ?? LC_SKILLS['speak'];
-		$h .= "<li style=\"--m:$m;--at:{$at}ms;--len:" . $m * 16 . "ms\" class=\"group flex-[var(--m)_1_0] [clip-path:inset(0)] transition-[clip-path] delay-(--at) duration-(--len) ease-linear group-data-wait/time:transition-none group-data-wait/time:[clip-path:inset(0_100%_0_0)] px-2 py-3 leading-tight lg:px-3 $k[3]\"><b class=\"block text-base lg:text-2xl leading-tight\">$m<span class=\"max-lg:sr-only\"> min</span></b>"
+		$len = 120 + $m * 10;
+		$h .= "<li style=\"--m:$m;--at:{$at}ms;--len:{$len}ms\" class=\"group flex-[var(--m)_1_0] [clip-path:inset(0)] transition-[clip-path] delay-(--at) duration-(--len) ease-out group-data-wait/time:transition-none group-data-wait/time:[clip-path:inset(0_100%_0_0)] px-2 py-3 leading-tight lg:px-3 $k[3]\"><b class=\"block text-base lg:text-2xl leading-tight\">$m<span class=\"max-lg:sr-only\"> min</span></b>"
 			. ($names ? '<span class="max-lg:sr-only block min-h-12 lg:mt-1">' . lc_t($p, 'title') . '</span>' . lc_icon($p['icon'] ?? 'chats-circle', 'mt-3 size-9 max-lg:hidden') : '') . '</li>';
-		$at += $m * 16;
+		$at += $len + 150;
 	}
 	return $h . '</ul>';
 }

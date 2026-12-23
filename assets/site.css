@@ -1571,11 +1571,6 @@ button, input:where([type="button"], [type="reset"], [type="submit"]) {
   transition-timing-function: var(--ease-in-out);
 }
 
-.ease-linear {
-  --tw-ease: linear;
-  transition-timing-function: linear;
-}
-
 .ease-out {
   --tw-ease: var(--ease-out);
   transition-timing-function: var(--ease-out);
