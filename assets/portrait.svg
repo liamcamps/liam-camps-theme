@@ -1,5 +1,5 @@
 <svg viewBox="6 62 388 478" aria-hidden="true" preserveAspectRatio="xMidYMax meet">
-<defs><clipPath id="face"><path d="M118 176V240C108 312 152 354 200 354S292 312 282 240V176C282 116 118 116 118 176Z"/></clipPath><linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="186" x2="0" y2="262"><stop stop-color="#7d1735"/><stop offset="1" stop-color="#7d1735" stop-opacity=".3"/></linearGradient></defs>
+<defs><clipPath id="face"><path d="M118 176V240C108 312 152 354 200 354S292 312 282 240V176C282 116 118 116 118 176Z"/></clipPath></defs>
 <!-- t-shirt and neck -->
 <path d="M120 384C150 372 160 368 160 360H240C240 368 250 372 280 384L292 560H108Z" fill="#fff"/>
 <path d="M200 366H240C240 368 250 372 280 384L292 560H200Z" fill="#ffe0e8"/>
@@ -13,8 +13,9 @@
 <!-- head -->
 <ellipse cx="116" cy="255" rx="17" ry="25" fill="#ffb8cc"/><ellipse cx="284" cy="255" rx="17" ry="25" fill="#ee86a3"/>
 <g clip-path="url(#face)"><path d="M100 100H300V360H100Z" fill="#ffb8cc"/><path d="M202 100V236L189 276Q189 285 202 285V360H300V100Z" fill="#ee86a3"/>
-<!-- short sides that fade into the stubble -->
-<path d="M100 150H134C130 176 129 200 126 226C126 262 134 284 150 294C168 300 180 292 201 291C222 292 234 300 252 294C268 284 274 262 274 226C271 200 270 176 266 150H300V360H100Z" fill="url(#fade)"/></g>
+<!-- short sides, and stubble that starts exactly where they end, behind the glasses -->
+<path d="M100 150H134C130 178 128 204 126 231H100ZM300 150H266C270 178 272 204 274 231H300Z" fill="#7d1735"/>
+<path d="M100 231H126C126 264 134 284 150 294C168 300 180 292 201 291C222 292 234 300 252 294C268 284 274 264 274 231H300V360H100Z" fill="#7d1735" opacity=".3"/></g>
 <!-- hair, swept up and to the side -->
 <path d="M118 196C113 180 112 156 121 138C132 114 160 99 196 100C234 93 266 104 276 128C286 146 286 172 282 196C279 180 273 168 262 161C230 167 198 161 174 166C150 168 127 178 118 196Z" fill="#3d0717"/>
 <g fill="none" stroke="#7d1735" stroke-width="4.500" stroke-linecap="round"><path d="M145 157C142 139 153 123 175 115"/><path d="M176 153C173 136 186 121 210 114"/><path d="M208 151C207 135 220 123 240 118"/><path d="M241 151C242 139 250 131 262 130"/></g>
