@@ -15,3 +15,14 @@ inc/updates.php  looks on GitHub for new versions
 src/             source of the styles (Tailwind) and the editor script. Run "npm install" and "npm run build" in src after changing them.
 
 Icons: Phosphor Icons, MIT licence (icons/LICENSE.txt). Font: Familjen Grotesk, SIL Open Font License.
+
+== Changelog ==
+
+= 1.1.1 =
+* The Dashboard list "Still to make your own" shows the version of the theme.
+
+= 1.1.0 =
+* New versions come from GitHub.
+
+= 1.0.0 =
+* First version.

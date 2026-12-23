@@ -73,6 +73,6 @@ add_action('wp_dashboard_setup', function () {
 		$foot = admin_url('site-editor.php?postType=wp_template_part&postId=' . rawurlencode(get_stylesheet() . '//footer') . '&canvas=edit');
 		echo '<p>These texts look real, but they are made up. Change them before you share the site, in English and in Dutch (the pen under Languages opens the other version).</p><ul style="list-style:disc;padding-left:1.2em">';
 		foreach ([['CV', $e('cv'), 'schools, years, diplomas, courses and city'], ['Vision', $e('vision'), 'the first and third belief'], ['Blog', $e('blog'), 'both talks'], ['Footer', $foot, 'email address and LinkedIn'], ['Lessons', admin_url('edit.php?post_type=lesson'), 'everything after the thirty minutes of reading'], ['Articles', admin_url('edit.php'), 'the dates, and the articles about grammar, listening and the lab']] as [$n, $u, $t]) echo '<li><a href="' . esc_url($u) . "\">$n</a>: $t</li>";
-		echo '</ul>' . lc_form('lc_hide', 'Everything is mine now, hide this', '');
+		echo '</ul><p>Theme version ' . esc_html(wp_get_theme()->get('Version')) . '</p>' . lc_form('lc_hide', 'Everything is mine now, hide this', '');
 	}, null, null, 'normal', 'high');
 });
