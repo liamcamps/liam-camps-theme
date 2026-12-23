@@ -64,6 +64,8 @@ function lc_schema() {
 		['title', 'b', 'First line'], ['text', 'b', 'Second line'], ['email', 't', 'Email address'], ['linkedin', 'u', 'LinkedIn address']]],
 	'soon' => ['Coming soon', 'What visitors see while the coming soon page is on', 'hourglass', 'only' => 'site', 'fields' => [
 		['word', 't', 'Large word', '', 'Soon'], ['text', 'B', 'Text'], ['btn', 'b', 'Button text'], ['url', 'u', 'Button link'], ['photo', 'm', 'Own photo', 'Replaces the drawn portrait']]],
+	'lost' => ['Page not found', 'What visitors see when an address does not exist', 'signpost', 'only' => 'site', 'fields' => [
+		['word', 't', 'Large word', '', 'Lost'], ['text', 'B', 'Text'], ['btn', 'b', 'Button text'], ['url', 'u', 'Button link'], ['more', 'b', 'Second link'], ['moreUrl', 'u', 'Address of the second link']]],
 	'next' => ['Read next', 'Links to the next lesson or article', 'arrow-circle-right', 'tone' => 'pink', 'only' => 'site', 'fields' => []],
 	'results' => ['Search results and archives', 'Fills itself', 'magnifying-glass', 'only' => 'site', 'fields' => []],
 	];
@@ -100,7 +102,7 @@ add_action('init', function () {
 
 	foreach (lc_schema() as $name => $b) register_block_type("lc/$name", [
 		'api_version' => 3, 'title' => $b[0], 'description' => $b[1], 'category' => 'liam', 'attributes' => lc_attributes($b),
-		'supports' => ['html' => false, 'customClassName' => false, 'className' => false, 'anchor' => false, 'reusable' => empty($b['only']), 'inserter' => empty($b['only']), 'lock' => empty($b['only']), 'multiple' => !in_array($name, ['hero', 'lesson-info', 'lesson-plan', 'article-info', 'article-text', 'menu', 'footer', 'soon'], true)],
+		'supports' => ['html' => false, 'customClassName' => false, 'className' => false, 'anchor' => false, 'reusable' => empty($b['only']), 'inserter' => empty($b['only']), 'lock' => empty($b['only']), 'multiple' => !in_array($name, ['hero', 'lesson-info', 'lesson-plan', 'article-info', 'article-text', 'menu', 'footer', 'soon', 'lost'], true)],
 		'render_callback' => fn($a, $inner = '') => lc_render($name, $a, $inner),
 	]);
 	register_block_pattern_category('liam', ['label' => 'Liam Camps']);

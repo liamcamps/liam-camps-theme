@@ -24,14 +24,11 @@ function lc_languages() {
 	PLL()->model->set_language_in_mass(PLL()->model->get_language('en')); // pages that were there already count as English
 	return true;
 }
-function lc_setup() {
-	// Short addresses, unless you already have articles of your own
-	if (!get_option('permalink_structure') || (get_option('permalink_structure') === '/%year%/%monthnum%/%day%/%postname%/' && wp_count_posts()->publish < 2)) update_option('permalink_structure', '/%postname%/');
-	// The example post and page that every new WordPress has
-	foreach ([['hello-world', 'post'], ['sample-page', 'page']] as [$slug, $type]) { $p = get_page_by_path($slug, OBJECT, $type); if ($p && $p->ID < 4 && $p->post_date === $p->post_modified) wp_trash_post($p->ID); }
-	$two = lc_languages(); $made = 0; $home = 0;
-	foreach (json_decode(file_get_contents(get_theme_file_path('inc/content.json')), true) as $type => $items) foreach ($items as $x) {
-		$ids = [];
+// Adds the items that aren't there yet, in both languages, and links the two. Returns how many were added
+function lc_add($type, $items, $two, &$ids = []) {
+	$made = 0;
+	foreach ($items as $x) {
+		$pair = [];
 		foreach ($two ? ['en', 'nl'] : ['en'] as $l) {
 			$v = $x[$l]; $there = get_page_by_path($v['slug'], OBJECT, $type);
 			if (!$there) {
@@ -40,11 +37,26 @@ function lc_setup() {
 				$id = wp_insert_post(wp_slash($new)); $made++;
 			} else $id = $there->ID;
 			if ($two) pll_set_post_language($id, $l);
-			$ids[$l] = $id;
+			$pair[$l] = $id;
 		}
-		if ($two) pll_save_post_translations($ids);
-		if ($x['en']['slug'] === 'home') $home = $ids['en'];
+		if ($two) pll_save_post_translations($pair);
+		$ids[$x['en']['slug']] = $pair['en'];
 	}
+	return $made;
+}
+function lc_content() { return json_decode(file_get_contents(get_theme_file_path('inc/content.json')), true); }
+function lc_add_privacy() {
+	$items = array_values(array_filter(lc_content()['page'], fn($x) => $x['en']['slug'] === 'privacy')); $ids = [];
+	lc_add('page', $items, lc_poly(), $ids); update_option('wp_page_for_privacy_policy', $ids['privacy']);
+}
+function lc_setup() {
+	// Short addresses, unless you already have articles of your own
+	if (!get_option('permalink_structure') || (get_option('permalink_structure') === '/%year%/%monthnum%/%day%/%postname%/' && wp_count_posts()->publish < 2)) update_option('permalink_structure', '/%postname%/');
+	// The example post and page that every new WordPress has
+	foreach ([['hello-world', 'post'], ['sample-page', 'page']] as [$slug, $type]) { $p = get_page_by_path($slug, OBJECT, $type); if ($p && $p->ID < 4 && $p->post_date === $p->post_modified) wp_trash_post($p->ID); }
+	$two = lc_languages(); $made = 0; $ids = [];
+	foreach (lc_content() as $type => $items) $made += lc_add($type, $items, $two, $ids);
+	$home = $ids['home']; update_option('wp_page_for_privacy_policy', $ids['privacy']);
 	update_option('show_on_front', 'page'); update_option('page_on_front', $home); update_option('page_for_posts', 0);
 	if (get_option('blogdescription') === '') update_option('blogdescription', 'English teacher specialised in didactics');
 	if ($two) { PLL()->model->clean_languages_cache(); update_option('pll_dismissed_notices', array_unique(array_merge((array) get_option('pll_dismissed_notices', []), ['wizard']))); }
@@ -56,12 +68,15 @@ add_action('admin_post_lc_setup', function () {
 	wp_safe_redirect(add_query_arg('lc_made', lc_setup(), admin_url()));
 	exit;
 });
+add_action('admin_post_lc_privacy', function () { check_admin_referer('lc_privacy'); if (!current_user_can('manage_options')) wp_die('You need to be an administrator for this.'); lc_add_privacy(); wp_safe_redirect(add_query_arg('lc_privacy', 1, admin_url())); exit; });
 add_action('admin_post_lc_hide', function () { check_admin_referer('lc_hide'); if (current_user_can('manage_options')) update_option('lc_own', 1); wp_safe_redirect(admin_url()); exit; });
 add_action('after_switch_theme', 'flush_rewrite_rules');
 function lc_form($action, $label, $class) { return '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '" style="margin:.8em 0"><input type="hidden" name="action" value="' . $action . '">' . wp_nonce_field($action, '_wpnonce', true, false) . "<button class=\"button $class\">$label</button></form>"; }
 add_action('admin_notices', function () {
 	if (!current_user_can('manage_options')) return;
 	if (isset($_GET['lc_made'])) echo '<div class="notice notice-success"><p>Your site is ready. ' . (int) $_GET['lc_made'] . ' pages, lessons and articles were added. <a href="' . esc_url(home_url('/')) . '">Look at the site</a></p></div>';
+	elseif (isset($_GET['lc_privacy'])) echo '<div class="notice notice-success"><p>The privacy page is on the site, in English and Dutch, with a link in the footer. <a href="' . esc_url(lc_privacy_url()) . '">Read it through</a></p></div>';
+	elseif (get_option('lc_ready') && !lc_privacy_url()) echo '<div class="notice notice-info"><p><strong>New: a short privacy page.</strong> It says what this website does and does not keep. It gets a link in the footer.</p>' . lc_form('lc_privacy', 'Add the privacy page', 'button-primary') . '</div>';
 	elseif (function_exists('PLL')) { if (get_option('lc_ready') !== 'both') echo '<div class="notice notice-info"><p><strong>Last step.</strong> Add the homepage, vision, lessons, CV and blog in English and Dutch. You can skip the setup screens of Polylang; this button does that too. The example post and page of WordPress go to the trash. Your own pages stay as they are.</p>' . lc_form('lc_setup', 'Add my pages, lessons and articles', 'button-primary') . '</div>'; }
 	elseif (!get_option('lc_ready')) echo '<div class="notice notice-info"><p><strong>First install Polylang.</strong> This free plugin keeps the English and Dutch pages together. After you activate it, a button to add your pages appears here.</p><p><a class="button button-primary" href="' . esc_url(admin_url('plugin-install.php?s=polylang&tab=search&type=term')) . '">Install Polylang</a></p></div>';
 });

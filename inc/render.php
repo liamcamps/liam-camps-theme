@@ -33,7 +33,7 @@ function lc_home_link() { return '<a href="' . esc_url(lc_home()) . '" aria-labe
 // EN | NL. Each goes to this page in that language
 function lc_switch($class, $size) {
 	if (!lc_poly()) return ''; $h = '';
-	foreach (['en' => 'English', 'nl' => 'Nederlands'] as $l => $name) $h .= '<a href="' . esc_url(lc_other($l)) . "\" data-l=\"$l\" lang=\"$l\" hreflang=\"$l\" aria-label=\"$name\"" . ($l === lc_lang() ? ' aria-current="true"' : '') . " class=\"relative grid $size place-content-center text-t aria-[current]:text-f\">" . strtoupper($l) . '</a>';
+	foreach (['en' => 'English', 'nl' => 'Nederlands'] as $l => $name) $h .= '<a href="' . esc_url(lc_other($l)) . "\" data-l=\"$l\" lang=\"$l\" hreflang=\"$l\" aria-label=\"" . strtoupper($l) . ", $name\"" . ($l === lc_lang() ? ' aria-current="true"' : '') . " class=\"relative grid $size place-content-center text-t aria-[current]:text-f\">" . strtoupper($l) . '</a>';
 	return '<div data-lang role="group" aria-label="Language / Taal" class="relative border-2 border-t ' . $class . '"><span data-thumb class="absolute inset-y-0 w-1/2 bg-t ' . (lc_lang() === 'nl' ? 'left-1/2' : 'left-0') . '"></span>' . $h . '</div>';
 }
 // A copy of the bar sits in every section, cut off at its edges. Screen readers and the Tab key use only the first one
@@ -92,10 +92,12 @@ function lc_legend($keys) {
 	$h = ''; foreach (LC_SKILLS as $k => $s) if (in_array($k, $keys, true)) $h .= "<li class=\"flex items-center gap-2\"><span class=\"size-4 $s[3]\"></span>" . lc_two($s[1], $s[2]) . '</li>';
 	return "<ul class=\"mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-base\">$h</ul>";
 }
+// $top: the list starts right under the page title, so its titles are second-level headings and the first has no line above it
 function lc_post_rows($posts, $top = false) {
-	$h = '';
+	$h = ''; $n = $top ? 'h2' : 'h3';
 	foreach ($posts as $i => $p) { $d = lc_data($p);
-		$h .= '<li><a href="' . esc_url($d['url']) . '" class="group grid grid-cols-[auto_1fr] items-start gap-x-4 gap-y-2 ' . ($i || !$top ? 'border-t-3 border-current py-6' : 'pb-6') . ' sm:items-center sm:gap-x-6">' . lc_icon($d['icon'], 'size-13 sm:size-18') . '<span><strong class="mb-1.5 block text-2xl lg:text-3xl leading-tight tracking-tight decoration-2 underline-offset-4 group-hover:underline">' . lc_t($d, 'title') . '</strong>' . lc_t($d, 'text') . '</span></a></li>'; }
+		$h .= '<li><a href="' . esc_url($d['url']) . '" class="group grid grid-cols-[auto_1fr] items-start gap-x-4 gap-y-2 ' . ($i || !$top ? 'border-t-3 border-current py-6' : 'pb-6') . ' sm:grid-cols-[auto_1fr_auto] sm:items-center sm:gap-x-6">' . lc_icon($d['icon'], 'size-13 sm:size-18') . "<div><$n class=\"mb-1.5 text-2xl lg:text-3xl leading-tight font-bold tracking-tight decoration-2 underline-offset-4 group-hover:underline\">" . lc_t($d, 'title') . "</$n>" . lc_t($d, 'text') . '</div>'
+			. ($p->post_type === 'post' ? '<span class="col-start-2 text-base whitespace-nowrap sm:col-start-3">' . lc_date($p) . '</span>' : '') . '</a></li>'; }
 	return "<ul>$h</ul>";
 }
 function lc_pager($at, $last, $look = 'border-current') {
@@ -133,6 +135,15 @@ function lc_block_hero($a) {
 		. (lc_has($a, 'text') ? '<p class="mt-5 lg:mt-8 max-w-xl text-xl md:text-2xl lg:text-3xl leading-snug text-balance">' . lc_t($a, 'text') . '</p>' : '') . lc_btn($a, 'mt-8') . '</section>
 	<div data-block class="' . (($a['autoTone'] ?? '') === 'last' ? 'tone-paper' : 'tone-field') . ' relative flex justify-center px-6 pt-11 md:pt-24 md:max-xl:tone-pink">' . lc_bar() . lc_portrait($a['photo'], 'aspect-4/5 w-3/4 max-w-96 md:aspect-auto md:w-5/6 md:max-w-md xl:w-2/3') . '</div></div>';
 }
+// Page not found. The arch is empty at first; then he looks over the edge, searching for the page
+function lc_block_lost($a) {
+	$finger = fn($x) => '<rect x="' . $x . '" y="0" width="15" height="34" rx="7.5"/>';
+	$hand = fn($class) => '<svg viewBox="0 0 66 34" aria-hidden="true" class="absolute bottom-0 w-[14%] translate-y-[25%] ' . $class . '">' . $finger(0) . $finger(17) . $finger(34) . $finger(51) . '</svg>';
+	return '<div data-hero class="grid md:min-h-140 xl:min-h-160 2xl:min-h-190 md:grid-cols-[55fr_45fr] md:supports-[width:round(down,1%,1px)]:grid-cols-[round(down,55%,1px)_minmax(0,1fr)]">
+	<section data-block class="tone-pink relative flex flex-col items-start justify-center px-(--pad) pt-24 pb-11 md:pr-6 md:pb-10 md:pl-(--edge)">' . lc_bar() . lc_word($a['word'] !== '' ? $a['word'] : 'Lost')
+		. (lc_has($a, 'text') ? '<p class="mt-5 lg:mt-8 max-w-xl text-xl md:text-2xl lg:text-3xl leading-snug text-balance">' . lc_t($a, 'text') . '</p>' : '') . '<div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">' . lc_btn($a, '') . (lc_has($a, 'more') && $a['moreUrl'] ? '<a class="inline-flex min-h-12 items-center text-xl ' . LC_LINK . '" href="' . lc_url($a['moreUrl']) . '">' . lc_t($a, 'more') . '</a>' : '') . '</div></section>
+	<div data-block class="tone-paper relative flex justify-center px-6 pt-11 md:pt-24 md:max-xl:tone-pink">' . lc_bar() . '<div data-portrait class="relative aspect-4/5 w-3/4 max-w-96 overflow-hidden rounded-t-full bg-flame md:aspect-auto md:w-5/6 md:max-w-md xl:w-2/3"><div class="absolute inset-x-0 top-full -translate-y-[47%] animate-peek [&_svg]:block [&_svg]:h-auto [&_svg]:w-full">' . file_get_contents(get_theme_file_path('assets/portrait.svg')) . '</div>' . $hand('left-[4%] animate-grip fill-[#ffb8cc]') . $hand('right-[4%] animate-grip fill-[#ee86a3]') . '</div></div></div>';
+}
 // The coming soon page: the opening of the site, filling the whole screen. No menu, only the logo and the languages
 function lc_block_soon($a) {
 	$bar = fn($again) => lc_quiet() ? '' : '<div data-clip' . ($again ? ' aria-hidden="true"' : '') . ' class="pointer-events-none absolute inset-0 z-10 [clip-path:inset(0)]"><div class="gutter pointer-events-auto fixed inset-x-0 top-(--adm) h-(--bar) bg-f text-t"><div class="mx-auto flex h-full max-w-7xl items-center gap-5">' . lc_home_link() . lc_switch('flex text-sm font-medium', 'h-10 w-11') . '</div></div></div>';
@@ -169,7 +180,7 @@ function lc_block_latest($a) {
 }
 function lc_block_beliefs($a) {
 	$h = '';
-	foreach ($a['items'] as $b) $h .= '<li class="border-t-3 border-current py-5 lg:py-8 first:border-t-0 first:pt-0 last:pb-0"><p class="text-2xl sm:text-4xl lg:text-5xl leading-tight ' . LC_H . '">' . lc_t($b, 'big') . '</p>'
+	foreach ($a['items'] as $b) $h .= '<li class="border-t-3 border-current py-5 lg:py-8 first:border-t-0 first:pt-0 last:pb-0"><h2 class="text-2xl sm:text-4xl lg:text-5xl leading-tight ' . LC_H . '">' . lc_t($b, 'big') . '</h2>'
 		. (lc_has($b, 'text') ? '<p class="mt-3.5 max-w-3xl text-xl leading-normal">' . lc_t($b, 'text') . (lc_has($b, 'link') && !empty($b['url']) ? ' <a class="' . LC_LINK . '" href="' . lc_url($b['url']) . '"' . lc_target($b['url']) . '>' . lc_t($b, 'link') . '</a>' : '') . '</p>' : '') . '</li>';
 	return lc_band($a, "<ul>$h</ul>");
 }
@@ -182,14 +193,14 @@ function lc_block_steps($a) {
 function lc_block_cv($a) {
 	$h = '';
 	foreach ($a['items'] as $p) { $rows = '';
-		foreach ($p['rows'] ?? [] as $r) $rows .= '<li class="grid gap-x-5 gap-y-1 border-t border-line py-5 sm:grid-cols-4"><span>' . lc_t($r, 'when') . '</span><div class="sm:col-span-3">' . (lc_has($r, 'title') ? '<strong class="mb-1 block text-xl leading-snug">' . lc_t($r, 'title') . '</strong>' : '') . nl2br(lc_t($r, 'text')) . '</div></li>';
+		foreach ($p['rows'] ?? [] as $r) $rows .= '<li class="grid gap-x-5 gap-y-1 border-t border-line py-5 sm:grid-cols-4"><span>' . lc_t($r, 'when') . '</span><div class="sm:col-span-3">' . (lc_has($r, 'title') ? '<h3 class="mb-1 text-xl leading-snug font-bold">' . lc_t($r, 'title') . '</h3>' : '') . nl2br(lc_t($r, 'text')) . '</div></li>';
 		$h .= '<div>' . lc_h3($p['icon'] ?? 'briefcase', lc_t($p, 'title')) . "<ul>$rows</ul></div>"; }
 	return lc_band($a, '<div class="' . LC_COLS . "\">$h</div>");
 }
 function lc_block_talks($a) {
 	$h = '';
 	foreach ($a['items'] as $t) { $x = lc_t($t, 'title'); if (!empty($t['url'])) $x = '<a class="decoration-2 underline-offset-4 hover:underline" href="' . lc_url($t['url']) . '"' . lc_target($t['url']) . ">$x</a>";
-		$h .= '<li class="border-t-3 border-current pt-5"><strong class="mb-2.5 block text-2xl lg:text-3xl leading-tight">' . $x . '</strong>' . lc_t($t, 'text') . '</li>'; }
+		$h .= '<li class="border-t-3 border-current pt-5"><h3 class="mb-2.5 text-2xl lg:text-3xl leading-tight font-bold">' . $x . '</h3>' . lc_t($t, 'text') . '</li>'; }
 	return lc_band($a, '<h2 class="flex items-center gap-3 ' . LC_H2 . ' mb-8 lg:mb-12">' . lc_icon($a['icon'], 'size-12') . '<span>' . lc_t($a, 'title') . '</span></h2><ul class="' . LC_COLS . "\">$h</ul>", ['tone' => 'pink']);
 }
 function lc_block_lesson_list($a) {
@@ -249,9 +260,10 @@ function lc_block_footer($a) {
 	$row = fn($icon, $html) => '<li class="flex items-center gap-3">' . lc_icon($icon, 'size-6 [--i2:transparent]') . $html . '</li>'; $c = '';
 	if ($a['email']) $c .= $row('envelope-simple', '<a class="inline-flex min-h-11 items-center ' . LC_LINK . '" href="mailto:' . esc_attr(antispambot($a['email'])) . '">' . esc_html(antispambot($a['email'])) . '</a>');
 	if ($a['linkedin']) $c .= $row('linkedin-logo', '<a class="inline-flex min-h-11 items-center ' . LC_LINK . '" href="' . esc_url($a['linkedin']) . '" target="_blank" rel="noopener">LinkedIn</a>');
-	$map = '<li><a href="' . esc_url(lc_home()) . '" class="inline-flex min-h-11 items-center ' . LC_LINK . '">Home</a></li>';
-	foreach (lc_menu_items() as $l) if (!str_starts_with($l['url'] ?? '', '#')) { $u = lc_url($l['url'] ?? ''); $map .= '<li><a href="' . $u . '"' . lc_target($u) . ' class="inline-flex min-h-11 items-center gap-1 ' . LC_LINK . '">' . lc_t($l, 'label') . lc_away($u, 'size-4') . '</a></li>'; }
-	return '<div id="contact" data-block class="tone-field gutter relative pt-24 pb-12">' . lc_bar() . '<div class="mx-auto grid max-w-7xl items-start gap-x-8 lg:gap-x-12 gap-y-9 md:grid-cols-12"><h2 class="md:col-span-8 ' . LC_H2 . '"><span class="block">' . lc_t($a, 'title') . '</span> <span class="block">' . lc_t($a, 'text') . '</span></h2><ul class="space-y-2 text-xl md:col-span-4">' . $c . '</ul><ul class="hidden gap-x-6 md:col-span-12 md:flex">' . $map . '</ul></div></div>';
+	$map = '<li class="max-md:hidden"><a href="' . esc_url(lc_home()) . '" class="inline-flex min-h-11 items-center ' . LC_LINK . '">Home</a></li>';
+	foreach (lc_menu_items() as $l) if (!str_starts_with($l['url'] ?? '', '#')) { $u = lc_url($l['url'] ?? ''); $map .= '<li class="max-md:hidden"><a href="' . $u . '"' . lc_target($u) . ' class="inline-flex min-h-11 items-center gap-1 ' . LC_LINK . '">' . lc_t($l, 'label') . lc_away($u, 'size-4') . '</a></li>'; }
+	if ($u = lc_privacy_url()) $map .= '<li><a href="' . esc_url($u) . '" class="inline-flex min-h-11 items-center ' . LC_LINK . '">Privacy</a></li>';
+	return '<div id="contact" data-block class="tone-field gutter relative pt-24 pb-12">' . lc_bar() . '<div class="mx-auto grid max-w-7xl items-start gap-x-8 lg:gap-x-12 gap-y-9 md:grid-cols-12"><h2 class="md:col-span-8 ' . LC_H2 . '"><span class="block">' . lc_t($a, 'title') . '</span> <span class="block">' . lc_t($a, 'text') . '</span></h2><ul class="space-y-2 text-xl md:col-span-4">' . $c . '</ul><ul class="flex gap-x-6 md:col-span-12">' . $map . '</ul></div></div>';
 }
 function lc_block_next($a) {
 	$type = get_post_type() === 'lesson' ? 'lesson' : 'post'; $list = lc_items($type); $ids = wp_list_pluck($list, 'ID');

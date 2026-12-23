@@ -44,6 +44,8 @@
   /* Animations. Everything stands still when someone has turned motion off (see the base layer) */
   --animate-rise: rise .8s var(--ease-out-soft) both;
   --animate-blink: blink 6s 2s infinite;
+  --animate-peek: peek .9s 1.1s var(--ease-out-soft) both;
+  --animate-grip: grip .35s .8s var(--ease-out-soft) both;
   --animate-hop: hop .6s both;
   --animate-drive: drive .7s ease-in-out;
   --animate-turn: turn .6s ease-in-out;
@@ -53,6 +55,8 @@
   --animate-look: look .8s ease-in-out;
   @keyframes rise { from { transform: translateY(108%); } }
   @keyframes blink { 0%, 95%, 100% { transform: none; } 97.5% { transform: scaleY(.2); } }
+  @keyframes peek { from { transform: translateY(60%); } }
+  @keyframes grip { from { transform: translateY(110%); } }
   @keyframes hop { 0%, 100% { transform: none; } 12% { transform: scaleY(.75); } 45% { transform: translateY(-52px) rotate(24deg); } 78% { transform: scale(1.1, .8); } 90% { transform: translateY(-8px); } }
   @keyframes drive { 30% { transform: translateX(-6%) rotate(-2deg); } 70% { transform: translateX(10%) rotate(1deg); } }
   @keyframes turn { 35% { transform: rotate(-28deg); } 70% { transform: rotate(14deg); } }

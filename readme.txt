@@ -19,6 +19,13 @@ Icons: Phosphor Icons, MIT licence (icons/LICENSE.txt). Font: Familjen Grotesk, 
 
 == Changelog ==
 
+= 1.4.0 =
+* New design for the page not found page.
+* Dates in the list of articles.
+* Privacy page, to add with one click on the Dashboard.
+* Titles are headings for screen readers, and the language buttons have clearer names.
+* Search engines get facts about you, your lessons and your articles in their own format.
+
 = 1.3.1 =
 * An arrow in the menu shows that the grammar website opens in a new tab.
 

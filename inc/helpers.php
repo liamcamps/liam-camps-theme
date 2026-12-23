@@ -42,6 +42,11 @@ function lc_list_url($type) {
 	foreach (get_pages(lc_poly() ? ['lang' => ''] : []) as $p) if (has_block($block, $p) && (!lc_poly() || lc_post_lang($p->ID) === lc_lang())) return $r[$k] = get_permalink($p);
 	return $r[$k] = lc_home();
 }
+function lc_privacy_url() {
+	$id = (int) get_option('wp_page_for_privacy_policy'); if (!$id) return '';
+	$id = (lc_poly() ? pll_get_post($id, lc_lang()) : 0) ?: $id;
+	return get_post_status($id) === 'publish' ? get_permalink($id) : '';
+}
 // This page in the other language. Not translated yet? Then the list it belongs to, or the homepage
 function lc_other($lang) {
 	static $r = []; if (isset($r[$lang])) return $r[$lang];
