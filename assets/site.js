@@ -70,11 +70,22 @@ else{
 
 // Portrait: he blinks (theme.css), turns a page now and then, and his eyes follow the mouse
 const portrait=document.querySelector('[data-portrait]'), leaf=portrait?.querySelector('[data-leaf]'), eyes=portrait?.querySelector('[data-eyes]');
-let turning;
 // He faces us, so his right-hand page is on our left: the page turns from left to right
+let turning=false;
 function turnPage(){
-  if(calm()||turning?.playState==='running')return;
-  turning=leaf.animate([{opacity:1,fill:'#fff',transform:'skewY(0deg) scaleX(-1)'},{opacity:1,fill:'#ffd3de',transform:'skewY(24deg) scaleX(-.72)',offset:.28},{opacity:1,fill:'#ffb8cc',transform:'skewY(0deg) scaleX(-.02)',offset:.5},{opacity:1,fill:'#ffd3de',transform:'skewY(-24deg) scaleX(.72)',offset:.72},{opacity:1,fill:'#fff',transform:'skewY(0deg) scaleX(1)'}],{duration:900,easing:'ease-in-out'});
+  if(calm()||turning||!leaf)return;
+  turning=true;
+  const rest=leaf.getAttribute('d'), start=performance.now(), time=1000, mix=(a,b,k)=>Math.round(a+(b-a)*k);
+  requestAnimationFrame(function step(now){
+    const p=Math.min(1,Math.max(0,(now-start)/time)), ease=p<.5?2*p*p:1-(2-2*p)**2/2;
+    // The loose edge goes round in an arc, highest halfway. Near the spine the page is a little ahead, so the paper bends
+    const edge=Math.PI*(1-ease), up=Math.sin(edge), near=edge-.3*up, mid=edge-.12*up, x=(r,a)=>(200+r*Math.cos(a)).toFixed(1), y=(b,r,a)=>(b-r*Math.sin(a)).toFixed(1);
+    leaf.setAttribute('d',`M200 454C${x(24,near)} ${y(442,10,near)} ${x(70,mid)} ${y(440,30,mid)} ${x(104,edge)} ${y(452,40,edge)}V500H200Z`);
+    leaf.setAttribute('fill',`rgb(255,${mix(255,190,up)},${mix(255,208,up)})`);
+    leaf.style.opacity=1;
+    if(p<1)return requestAnimationFrame(step);
+    leaf.setAttribute('d',rest);leaf.style.opacity='';turning=false;
+  });
 }
 if(leaf){
   portrait.addEventListener('click',turnPage);

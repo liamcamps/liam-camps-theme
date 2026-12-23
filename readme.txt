@@ -19,6 +19,9 @@ Icons: Phosphor Icons, MIT licence (icons/LICENSE.txt). Font: Familjen Grotesk, 
 
 == Changelog ==
 
+= 1.2.1 =
+* The page in the portrait turns over in an arc.
+
 = 1.2.0 =
 * Coming soon page, to switch on and off on the Dashboard.
 * The page in the portrait turns the right way.
