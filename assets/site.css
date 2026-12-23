@@ -781,6 +781,10 @@ button, input:where([type="button"], [type="reset"], [type="submit"]) {
   min-height: calc(var(--spacing) * 12);
 }
 
+.min-h-56 {
+  min-height: calc(var(--spacing) * 56);
+}
+
 .min-h-64 {
   min-height: calc(var(--spacing) * 64);
 }

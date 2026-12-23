@@ -19,6 +19,9 @@ Icons: Phosphor Icons, MIT licence (icons/LICENSE.txt). Font: Familjen Grotesk, 
 
 == Changelog ==
 
+= 1.4.1 =
+* The page not found page fills the whole screen.
+
 = 1.4.0 =
 * New design for the page not found page.
 * Dates in the list of articles.
