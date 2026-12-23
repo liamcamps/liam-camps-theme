@@ -39,6 +39,7 @@ add_action('wp_head', function () {
 	$text = is_singular(['post', 'lesson']) ? lc_data(get_queried_object_id())['text'] : '';
 	if (is_page()) foreach (parse_blocks(get_queried_object()->post_content) as $b) if (in_array($b['blockName'], ['lc/hero', 'lc/page-header'], true)) { $text = $b['attrs']['text'] ?? ''; break; }
 	if ($text) echo '<meta name="description" content="' . esc_attr(wp_strip_all_tags($text)) . "\">\n";
+	lc_share($text);
 	if (!has_site_icon()) echo '<link rel="icon" type="image/svg+xml" href="' . esc_url(get_theme_file_uri('assets/favicon.svg')) . "\">\n";
 	// Must run before the page shows: the icon that travels from one page to the next
 	echo '<script>' . file_get_contents(get_theme_file_path('assets/head.js')) . "</script>\n" . (lc_soon_shows() ? '' : "<link rel=\"expect\" href=\"#contact\" blocking=\"render\">\n");
@@ -48,3 +49,14 @@ add_filter('document_title_parts', function ($t) { if (($t['tagline'] ?? '') ===
 add_filter('document_title_separator', fn() => '–');
 add_filter('get_the_excerpt', fn($t, $p) => $t !== '' ? $t : lc_data($p)['text'], 9, 2);
 add_action('after_setup_theme', function () { remove_theme_support('core-block-patterns'); add_editor_style('assets/editor.css'); });
+
+/* ---------- Preview when someone shares a link (WhatsApp, LinkedIn, Teams) ---------- */
+function lc_share($text) {
+	if (is_404() || is_search() || defined('WPSEO_VERSION') || defined('RANK_MATH_VERSION') || defined('SEOPRESS_VERSION') || defined('AIOSEO_VERSION')) return; // an SEO plugin does this itself
+	$soon = lc_soon_shows(); $img = $soon ? 'assets/share-soon.png' : 'assets/share.png';
+	$tags = ['og:type' => is_singular('post') && !$soon ? 'article' : 'website', 'og:site_name' => get_bloginfo('name'), 'og:title' => is_front_page() ? wp_get_document_title() : single_post_title('', false),
+		'og:description' => wp_strip_all_tags((string) $text), 'og:url' => is_singular() ? get_permalink() : lc_home(), 'og:locale' => lc_two('en_GB', 'nl_NL'),
+		'og:image' => get_theme_file_uri($img) . '?v=' . lc_v($img), 'og:image:width' => 1200, 'og:image:height' => 630, 'og:image:alt' => lc_two('Drawing of Liam Camps reading a book', 'Tekening van Liam Camps die een boek leest')];
+	foreach ($tags as $k => $v) if ((string) $v !== '') echo '<meta property="' . $k . '" content="' . esc_attr($v) . "\">\n";
+	echo "<meta name=\"twitter:card\" content=\"summary_large_image\">\n";
+}

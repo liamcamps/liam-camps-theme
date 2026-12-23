@@ -19,6 +19,10 @@ Icons: Phosphor Icons, MIT licence (icons/LICENSE.txt). Font: Familjen Grotesk, 
 
 == Changelog ==
 
+= 1.3.0 =
+* A shared link shows a preview with picture, title and description.
+* The title of the book is on its front cover.
+
 = 1.2.6 =
 * Portrait: beard and hair follow one line, glasses rest on the ears, fingers line up with the hands, collar and its shadow fit the neck and shoulders.
 
