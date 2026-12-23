@@ -19,6 +19,9 @@ Icons: Phosphor Icons, MIT licence (icons/LICENSE.txt). Font: Familjen Grotesk, 
 
 == Changelog ==
 
+= 1.3.1 =
+* An arrow in the menu shows that the grammar website opens in a new tab.
+
 = 1.3.0 =
 * A shared link shows a preview with picture, title and description.
 * The title of the book is on its front cover.

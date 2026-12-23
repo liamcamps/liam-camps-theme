@@ -36,7 +36,7 @@
   --text-hero-wide: clamp(150px, 20.5vw, 310px);
   --text-soon: min(39vw, 250px, 30svh);   /* coming soon page: always fits on one screen */
   --text-soon-wide: min(clamp(150px, 20.5vw, 310px), 34svh);
-  --text-sheet: min(15.4vw, 8.2svh, 84px);
+  --text-sheet: min(14.9vw, 8.2svh, 84px);
 
   --ease-out-soft: cubic-bezier(.2, .9, .2, 1);
   --ease-grow: cubic-bezier(.6, 0, .2, 1);

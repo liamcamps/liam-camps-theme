@@ -89,7 +89,7 @@
   --text-hero-wide: clamp(150px, 20.5vw, 310px);
   --text-soon: min(39vw, 250px, 30svh);
   --text-soon-wide: min(clamp(150px, 20.5vw, 310px), 34svh);
-  --text-sheet: min(15.4vw, 8.2svh, 84px);
+  --text-sheet: min(14.9vw, 8.2svh, 84px);
   --ease-out-soft: cubic-bezier(.2, .9, .2, 1);
   --ease-grow: cubic-bezier(.6, 0, .2, 1);
   --animate-rise: rise .8s var(--ease-out-soft) both;
@@ -621,6 +621,10 @@ button, input:where([type="button"], [type="reset"], [type="submit"]) {
   margin-left: calc(var(--spacing) * -4);
 }
 
+.ml-\[\.12em\] {
+  margin-left: .12em;
+}
+
 .block {
   display: block;
 }
@@ -707,6 +711,11 @@ button, input:where([type="button"], [type="reset"], [type="submit"]) {
 .size-44 {
   width: calc(var(--spacing) * 44);
   height: calc(var(--spacing) * 44);
+}
+
+.size-\[\.5em\] {
+  width: .5em;
+  height: .5em;
 }
 
 .size-full {
@@ -930,6 +939,10 @@ button, input:where([type="button"], [type="reset"], [type="submit"]) {
 
 .gap-0\.5 {
   gap: calc(var(--spacing) * .5);
+}
+
+.gap-1 {
+  gap: var(--spacing);
 }
 
 .gap-1\.5 {
@@ -1386,6 +1399,10 @@ button, input:where([type="button"], [type="reset"], [type="submit"]) {
 
 .text-pretty {
   text-wrap: pretty;
+}
+
+.whitespace-nowrap {
+  white-space: nowrap;
 }
 
 .whitespace-pre {

@@ -41,7 +41,7 @@ function lc_bar($again = false) {
 	static $bar, $i = 0; if (lc_quiet() && !$again) return '';
 	if (!$bar) {
 		$links = '';
-		foreach (lc_menu_items() as $l) { $u = lc_url($l['url'] ?? ''); $links .= '<a href="' . $u . '"' . lc_target($u) . (lc_is_current($u) ? ' aria-current="page"' : '') . ' class="flex h-11 items-center decoration-2 underline-offset-4 hover:underline aria-[current]:underline">' . lc_t($l, 'label') . '</a>'; }
+		foreach (lc_menu_items() as $l) { $u = lc_url($l['url'] ?? ''); $links .= '<a href="' . $u . '"' . lc_target($u) . (lc_is_current($u) ? ' aria-current="page"' : '') . ' class="flex h-11 items-center gap-1 decoration-2 underline-offset-4 hover:underline aria-[current]:underline">' . lc_t($l, 'label') . lc_away($u, 'size-4') . '</a>'; }
 		$bar = '<div class="gutter pointer-events-auto fixed inset-x-0 top-(--adm) h-(--bar) bg-f text-t"><div class="mx-auto flex h-full max-w-7xl items-center gap-5">' . lc_home_link()
 			. '<nav aria-label="Main" class="hidden gap-4 text-base md:flex">' . $links . '</nav>'
 			. lc_switch('hidden text-sm font-medium md:flex', 'h-10 w-11')
@@ -51,11 +51,14 @@ function lc_bar($again = false) {
 	return '<div data-clip' . ($first ? '' : ' aria-hidden="true"') . ' class="pointer-events-none absolute inset-0 z-10 [clip-path:inset(0)]">' . ($first ? $bar : str_replace(['<a ', '<button '], ['<a tabindex="-1" ', '<button tabindex="-1" '], $bar)) . '</div>';
 }
 
+// Links that leave this site open in a new tab. The arrow shows that before you click; screen readers hear it
+function lc_away($url, $class) { return lc_outside($url) ? lc_icon('arrow-square-out', $class . ' [--i2:transparent]') . '<span class="sr-only"> (' . lc_two('opens in a new tab', 'opent in een nieuw tabblad') . ')</span>' : ''; }
+
 /* ---------- Pieces ---------- */
 function lc_btn($a, $space = 'mt-9', $text = null, $url = null) {
 	$url = lc_url($url ?? $a['url'] ?? ''); $text ??= lc_t($a, 'btn');
 	if ($text === '' || $url === '') return '';
-	$l = $text . (lc_outside($url) ? lc_icon('arrow-square-out', 'size-6 [--i2:transparent]') : '');
+	$l = $text . lc_away($url, 'size-6');
 	return '<a href="' . $url . '"' . lc_target($url) . " class=\"cta $space\"><span>$l</span><span aria-hidden=\"true\">$l</span></a>";
 }
 function lc_band($a, $html, $o = []) {
@@ -236,7 +239,7 @@ function lc_block_icon($a) { return '<div class="group w-fit">' . lc_icon($a['ic
 function lc_block_menu($a) {
 	if (lc_quiet()) { $x = ''; foreach ($a['items'] as $l) $x .= '<span>' . lc_t($l, 'label') . '</span>'; return '<div class="gutter tone-pink flex flex-wrap items-center gap-5 py-4 text-base">' . lc_logo() . "$x</div>"; }
 	$h = '';
-	foreach ($a['items'] as $i => $l) { $u = lc_url($l['url'] ?? ''); $h .= '<a href="' . $u . '"' . lc_target($u) . (lc_is_current($u) ? ' aria-current="page"' : '') . ' class="group/link block flex-none overflow-hidden py-0.5 pr-3"><span style="--d:' . (.28 + $i * .06) . 's" class="block translate-y-full pb-2 text-sheet leading-none font-bold tracking-tighter decoration-4 underline-offset-8 [text-decoration-skip-ink:none] transition-transform duration-250 group-data-open:translate-y-0 group-data-open:delay-(--d) group-data-open:duration-600 group-data-open:ease-out-soft group-aria-[current]/link:underline">' . lc_t($l, 'label') . '</span></a>'; }
+	foreach ($a['items'] as $i => $l) { $u = lc_url($l['url'] ?? ''); $h .= '<a href="' . $u . '"' . lc_target($u) . (lc_is_current($u) ? ' aria-current="page"' : '') . ' class="group/link block flex-none overflow-hidden py-0.5 pr-3"><span style="--d:' . (.28 + $i * .06) . 's" class="block translate-y-full whitespace-nowrap pb-2 text-sheet leading-none font-bold tracking-tighter decoration-4 underline-offset-8 [text-decoration-skip-ink:none] transition-transform duration-250 group-data-open:translate-y-0 group-data-open:delay-(--d) group-data-open:duration-600 group-data-open:ease-out-soft group-aria-[current]/link:underline">' . lc_t($l, 'label') . lc_away($u, 'ml-[.12em] inline-block size-[.5em]') . '</span></a>'; }
 	return '<div id="sheet" role="dialog" aria-modal="true" aria-label="Menu" inert class="group tone-flame gutter invisible fixed inset-x-0 top-(--adm) z-50 flex h-[calc(100dvh-var(--adm))] flex-col overflow-hidden [--at:calc(100%-var(--pad)-26px)_36px] [clip-path:circle(26px_at_var(--at))] transition-[clip-path,visibility] delay-[0s,.5s] duration-[.5s,0s] ease-in-out data-open:visible data-open:[clip-path:circle(calc(100vmax+45vmin)_at_var(--at))] data-open:delay-0 data-open:duration-[.8s,0s] data-open:ease-grow md:hidden">
 	<svg viewBox="0 0 57.2 100" aria-hidden="true" class="absolute -right-14 -bottom-14 h-1/2 translate-x-16 translate-y-full rotate-24 fill-ember transition-transform duration-300 group-data-open:translate-x-0 group-data-open:translate-y-0 group-data-open:rotate-0 group-data-open:delay-200 group-data-open:duration-900 group-data-open:ease-out-soft"><path d="M0 100L0 98.2Q7.7 85.4 12.6 74.7Q17.5 64 20.5 55.4Q10.1 53 5 45.7Q0 38.4 0 28Q0 15.5 7.5 7.7Q14.9 0 28.6 0Q42.3 0 49.7 8.3Q57.1 16.7 57.1 33.3Q57.1 47.9 51.8 65.8Q46.4 83.6 37.5 100Z"/></svg>
 	<div class="relative flex h-(--bar) flex-none items-center justify-between">' . lc_home_link() . '<button type="button" id="close" aria-label="' . lc_two('Close menu', 'Menu sluiten') . '" class="grid size-13 place-content-center gap-1.75 rounded-full bg-flame transition-colors duration-400 group-data-open:bg-wine"><span class="h-0.75 w-6 bg-white transition-transform duration-400 ease-grow group-data-open:translate-y-1.25 group-data-open:rotate-45"></span><span class="h-0.75 w-6 bg-white transition-transform duration-400 ease-grow group-data-open:-translate-y-1.25 group-data-open:-rotate-45"></span></button></div>
@@ -247,7 +250,7 @@ function lc_block_footer($a) {
 	if ($a['email']) $c .= $row('envelope-simple', '<a class="inline-flex min-h-11 items-center ' . LC_LINK . '" href="mailto:' . esc_attr(antispambot($a['email'])) . '">' . esc_html(antispambot($a['email'])) . '</a>');
 	if ($a['linkedin']) $c .= $row('linkedin-logo', '<a class="inline-flex min-h-11 items-center ' . LC_LINK . '" href="' . esc_url($a['linkedin']) . '" target="_blank" rel="noopener">LinkedIn</a>');
 	$map = '<li><a href="' . esc_url(lc_home()) . '" class="inline-flex min-h-11 items-center ' . LC_LINK . '">Home</a></li>';
-	foreach (lc_menu_items() as $l) if (!str_starts_with($l['url'] ?? '', '#')) { $u = lc_url($l['url'] ?? ''); $map .= '<li><a href="' . $u . '"' . lc_target($u) . ' class="inline-flex min-h-11 items-center ' . LC_LINK . '">' . lc_t($l, 'label') . '</a></li>'; }
+	foreach (lc_menu_items() as $l) if (!str_starts_with($l['url'] ?? '', '#')) { $u = lc_url($l['url'] ?? ''); $map .= '<li><a href="' . $u . '"' . lc_target($u) . ' class="inline-flex min-h-11 items-center gap-1 ' . LC_LINK . '">' . lc_t($l, 'label') . lc_away($u, 'size-4') . '</a></li>'; }
 	return '<div id="contact" data-block class="tone-field gutter relative pt-24 pb-12">' . lc_bar() . '<div class="mx-auto grid max-w-7xl items-start gap-x-8 lg:gap-x-12 gap-y-9 md:grid-cols-12"><h2 class="md:col-span-8 ' . LC_H2 . '"><span class="block">' . lc_t($a, 'title') . '</span> <span class="block">' . lc_t($a, 'text') . '</span></h2><ul class="space-y-2 text-xl md:col-span-4">' . $c . '</ul><ul class="hidden gap-x-6 md:col-span-12 md:flex">' . $map . '</ul></div></div>';
 }
 function lc_block_next($a) {
