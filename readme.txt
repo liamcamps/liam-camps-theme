@@ -19,8 +19,8 @@ Icons: Phosphor Icons, MIT licence (icons/LICENSE.txt). Font: Familjen Grotesk, 
 
 == Changelog ==
 
-= 1.2.2 =
-* Portrait: glasses rest on the ears, fingers line up with the hands, collar shadow follows the collar.
+= 1.2.3 =
+* Portrait: glasses rest on the ears, fingers line up with the hands, collar and its shadow fit the neck and shoulders.
 
 = 1.2.1 =
 * The page in the portrait turns over in an arc.
