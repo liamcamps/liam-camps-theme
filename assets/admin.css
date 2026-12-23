@@ -1,0 +1,68 @@
+/* The colour scheme "Liam Camps" for WordPress itself. Loads after the default scheme */
+body.admin-color-liam {
+	--wp-admin-theme-color: #7d1735; --wp-admin-theme-color--rgb: 125, 23, 53;
+	--wp-admin-theme-color-darker-10: #5a0d24; --wp-admin-theme-color-darker-10--rgb: 90, 13, 36;
+	--wp-admin-theme-color-darker-20: #3d0717; --wp-admin-theme-color-darker-20--rgb: 61, 7, 23;
+	--wp-components-color-accent: #7d1735; --wp-components-color-accent-darker-10: #5a0d24; --wp-components-color-accent-darker-20: #3d0717;
+	font-family: "Familjen Grotesk", Arial, sans-serif;
+}
+.admin-color-liam :is(input, textarea, select, button, .button, h1, h2, h3, h4, #wpadminbar, #wpadminbar *):not(.dashicons, .ab-icon, .code, code, .dashicons-before, .CodeMirror *) { font-family: "Familjen Grotesk", Arial, sans-serif; }
+#wpadminbar .ab-icon, #wpadminbar .ab-item::before, #wpadminbar .ab-icon::before { font-family: dashicons !important; }
+.admin-color-liam:not(.block-editor-page, .site-editor-php), .admin-color-liam:not(.block-editor-page, .site-editor-php) #wpcontent { background: #fdf3f6; color: #3d0717; }
+.admin-color-liam .wrap :is(h1, h2, h3), .admin-color-liam .postbox-header .hndle { color: #3d0717; letter-spacing: -.01em; }
+.admin-color-liam .wrap > h1, .admin-color-liam h1.wp-heading-inline { font-weight: 700; font-size: 28px; letter-spacing: -.025em; }
+
+/* Bar at the top and menu on the left */
+.admin-color-liam #wpadminbar, .admin-color-liam #wpadminbar .menupop .ab-sub-wrapper, .admin-color-liam #wpadminbar .ab-submenu, .admin-color-liam #wpadminbar .quicklinks .menupop ul.ab-sub-secondary { background: #3d0717; }
+.admin-color-liam #wpadminbar .ab-top-menu > li:hover > .ab-item, .admin-color-liam #wpadminbar .ab-top-menu > li > .ab-item:focus, .admin-color-liam #wpadminbar .ab-top-menu > li.hover > .ab-item, .admin-color-liam #wpadminbar .ab-submenu .ab-item:hover { background: #7d1735; color: #fff; }
+.admin-color-liam :is(#adminmenuback, #adminmenuwrap, #adminmenu) { background: #5a0d24; }
+.admin-color-liam #adminmenu a { color: #ffe0e8; font-size: 15px; }
+.admin-color-liam #adminmenu div.wp-menu-image::before, .admin-color-liam #collapse-button { color: #ffb8cc; }
+.admin-color-liam #adminmenu :is(a:hover, li.menu-top:hover, li.opensub > a.menu-top, li > a.menu-top:focus) { background-color: #7d1735; color: #fff; }
+.admin-color-liam #adminmenu :is(li.menu-top:hover, li.opensub > a.menu-top) div.wp-menu-image::before { color: #fff; }
+.admin-color-liam #adminmenu .wp-submenu, .admin-color-liam #adminmenu .wp-has-current-submenu .wp-submenu, .admin-color-liam #adminmenu a.wp-has-current-submenu:focus + .wp-submenu { background: #3d0717; }
+.admin-color-liam #adminmenu .wp-submenu a { color: #ffb8cc; font-size: 14px; }
+.admin-color-liam #adminmenu .wp-submenu a:is(:hover, :focus) { background: none; color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.admin-color-liam #adminmenu .wp-submenu li.current a { color: #fff; font-weight: 700; }
+.admin-color-liam #adminmenu :is(li.current a.menu-top, li.wp-has-current-submenu a.wp-has-current-submenu, li.wp-has-current-submenu .wp-submenu .wp-submenu-head) { background: #ffb8cc; color: #3d0717; font-weight: 700; }
+.admin-color-liam #adminmenu :is(li.current a.menu-top, li.wp-has-current-submenu a.wp-has-current-submenu, li.current, li.wp-has-current-submenu):is(a, li) div.wp-menu-image::before { color: #3d0717; }
+.admin-color-liam ul#adminmenu a.wp-has-current-submenu::after, .admin-color-liam ul#adminmenu > li.current > a.current::after { border-right-color: #fdf3f6; }
+.admin-color-liam #adminmenu li.wp-has-submenu.wp-not-current-submenu.opensub:hover::after { border-right-color: #3d0717; }
+.admin-color-liam #adminmenu :is(.awaiting-mod, .update-plugins, .menu-counter) { background: #ff4f22; color: #3d0717; font-weight: 700; }
+
+@media (max-width: 782px) { .admin-color-liam #wpadminbar #wp-admin-bar-menu-toggle a, .admin-color-liam .wp-responsive-open #wpadminbar #wp-admin-bar-menu-toggle a { background: #7d1735; } .admin-color-liam #wpadminbar #wp-admin-bar-menu-toggle :is(.ab-icon, .ab-icon::before, .ab-icon svg) { color: #fff !important; }
+.admin-color-liam #wpadminbar #wp-admin-bar-menu-toggle .ab-icon::before { color: #fff !important; } }
+
+/* Buttons, links and boxes: straight corners, like the site */
+.admin-color-liam :where(#wpbody, #wpfooter) a { color: #7d1735; }
+.admin-color-liam :where(#wpbody, #wpfooter) a:hover { color: #3d0717; }
+.admin-color-liam .wp-list-table .button-link:not(.button-link-delete), .admin-color-liam .wp-list-table a[class*=pll_icon], .admin-color-liam .wp-list-table a.row-title { color: #7d1735; }
+.admin-color-liam :is(.button, .button-primary, .button-secondary, .page-title-action, .components-button.is-primary, .components-button.is-secondary) { border-radius: 0; }
+/* outlined buttons */
+.admin-color-liam :is(.button, .button-secondary, .page-title-action):not(.button-primary, .button-link, .button-link-delete, :disabled, .disabled) { background: transparent; border-color: #7d1735; color: #7d1735; }
+.admin-color-liam :is(.button, .button-secondary, .page-title-action):not(.button-primary, .button-link, .button-link-delete, :disabled, .disabled):is(:hover, :focus) { background: #ffe0e8; border-color: #3d0717; color: #3d0717; }
+.admin-color-liam :is(.button-primary, .components-button.is-primary):not(:disabled, [aria-disabled=true]) { background: #3d0717; border-color: #3d0717; color: #fff; font-weight: 700; }
+.admin-color-liam :is(.button-primary, .components-button.is-primary):not(:disabled, [aria-disabled=true]):is(:hover, :focus-visible) { background: #ff4f22; border-color: #ff4f22; color: #3d0717; }
+.admin-color-liam :is(input:not([type=checkbox], [type=radio]), select, textarea) { border-radius: 0; }
+.admin-color-liam :is(.postbox, .welcome-panel, .theme-browser .theme, .notice, .wp-list-table, .card) { border-radius: 0; }
+.admin-color-liam :is(.postbox, table.widefat) { border-color: #e3c9d1; box-shadow: none; }
+.admin-color-liam .postbox-header { border-color: #e3c9d1; }
+.admin-color-liam .striped > tbody > :nth-child(odd), .admin-color-liam ul.striped > :nth-child(odd) { background-color: #fdf3f6; }
+.admin-color-liam .notice-info { border-left-color: #ffb8cc; }
+.admin-color-liam .theme-browser .theme.active .theme-name { background: #3d0717; }
+.admin-color-liam .plugins .active :is(td, th) { background: #fff0f4; }
+.admin-color-liam .plugins .active th.check-column { border-left-color: #ff4f22; }
+.admin-color-liam .edit-post-fullscreen-mode-close, .admin-color-liam .editor-document-tools__inserter-toggle.components-button { border-radius: 0; }
+
+/* Welcome on the Dashboard */
+.admin-color-liam .welcome-panel { background: #ffb8cc; margin-top: 16px; border: 0; overflow: hidden; }
+.admin-color-liam .welcome-panel::before { display: none; }
+.admin-color-liam .welcome-panel .welcome-panel-close, .admin-color-liam .welcome-panel .welcome-panel-close::before { color: #3d0717; }
+.lc-hello { padding: 28px 32px 32px; color: #3d0717; }
+.welcome-panel .lc-hello p.lc-hello-word { margin: 0 0 24px -4px; font: 700 clamp(72px, 9vw, 128px)/.9 "Familjen Grotesk", Arial, sans-serif; letter-spacing: -.05em; }
+.welcome-panel .lc-hello ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+.lc-hello li { margin: 0; }
+.welcome-panel .lc-hello a { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px 0 14px; background: #3d0717; color: #fff; font: 700 16px "Familjen Grotesk", Arial, sans-serif; text-decoration: none; }
+.welcome-panel .lc-hello a:is(:hover, :focus) { background: #ff4f22; color: #3d0717; }
+.lc-hello svg { width: 28px; height: 28px; fill: currentColor; --i2: #7d1735; }
+.lc-hello a:is(:hover, :focus) svg { --i2: #ffb8cc; }

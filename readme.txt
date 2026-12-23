@@ -12,12 +12,16 @@ inc/page.php     puts a page together
 inc/admin.php    editor and translations
 inc/setup.php    the one-click setup and its texts (content.json)
 inc/soon.php     the coming soon page
+inc/backend.php  WordPress itself in the style of the site
 inc/updates.php  looks on GitHub for new versions
 src/             source of the styles (Tailwind) and the editor script. Run "npm install" and "npm run build" in src after changing them.
 
 Icons: Phosphor Icons, MIT licence (icons/LICENSE.txt). Font: Familjen Grotesk, SIL Open Font License.
 
 == Changelog ==
+
+= 1.5.0 =
+* WordPress itself in the style of the site: colour scheme, login page and a welcome on the Dashboard.
 
 = 1.4.3 =
 * The font starts loading earlier, so text no longer appears in another font first.

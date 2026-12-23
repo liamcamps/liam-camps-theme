@@ -1,0 +1,27 @@
+/* Login page, in the style of the opening of the site */
+body.login { display: grid; grid-template-columns: 1fr; align-content: center; min-height: 100vh; height: auto; box-sizing: border-box; padding: 32px 0; background: #ffb8cc; color: #3d0717; font-family: "Familjen Grotesk", Arial, sans-serif; }
+.login :is(input, button, select, label, h1) { font-family: "Familjen Grotesk", Arial, sans-serif; }
+.login #login { width: min(360px, 88vw); margin: 0 auto; padding: 0; }
+.login h1 a { width: 215px; height: 40px; margin: 0 0 28px; background: url(logo-login.svg) left center / contain no-repeat; }
+.login form { display: flow-root; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; overflow: visible; }
+.login label { font-size: 17px; color: #3d0717; }
+.login form :is(.input, input[type=text], input[type=password]) { min-height: 52px; padding: 6px 14px; border: 2px solid #3d0717; border-radius: 0; background: #fff; color: #3d0717; font-size: 20px; }
+.login form :is(input, button):focus-visible { border-color: #3d0717; outline: 3px solid #ff4f22; outline-offset: 0; box-shadow: none; }
+.login .button.wp-hide-pw { height: 52px; color: #3d0717; }
+.login input[type=checkbox] { border: 2px solid #3d0717; border-radius: 0; }
+.login input[type=checkbox]:checked::before { filter: hue-rotate(110deg); }
+.login .forgetmenot { margin-top: 12px; }
+.login .button-primary { min-height: 48px; padding: 0 24px; border: 0; border-radius: 0; background: #3d0717; color: #ffb8cc; font-size: 17px; font-weight: 700; }
+.login .button-primary:is(:hover, :focus) { background: #ff4f22; color: #3d0717; }
+.login :is(#nav, #backtoblog, .privacy-policy-page-link) { clear: both; margin: 18px 0 0; padding: 0; text-align: left; font-size: 16px; }
+.login :is(#nav, #backtoblog, .privacy-policy-page-link) a { color: #3d0717; text-decoration: underline; text-underline-offset: 4px; }
+.login :is(.message, .notice, #login_error) { margin: 0 0 20px; border: 0; border-left: 4px solid #ff4f22; border-radius: 0; background: #fff; color: #3d0717; box-shadow: none; }
+.login .language-switcher { width: min(360px, 88vw); margin: 28px auto 0; padding: 0; text-align: left; }
+.login .language-switcher form { display: flex; align-items: center; gap: 8px; }
+.login .language-switcher select { min-height: 40px; border: 2px solid #3d0717; border-radius: 0; color: #3d0717; }
+.login .language-switcher .button { min-height: 40px; border: 2px solid #3d0717; border-radius: 0; background: none; color: #3d0717; font-weight: 700; }
+@media (min-width: 861px) {
+	body.login { padding-right: 45vw; background: linear-gradient(90deg, #ffb8cc 55vw, #5a0d24 55vw); }
+	/* the portrait in its arch */
+	body.login::after { content: ""; position: fixed; right: 22.5vw; bottom: 0; width: min(30vw, 480px); height: min(84vh, 760px); transform: translateX(50%); border-radius: 999px 999px 0 0; background: #ff4f22 url(portrait-login.svg) center bottom / 100% auto no-repeat; }
+}
