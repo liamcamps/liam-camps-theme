@@ -11,12 +11,17 @@ inc/helpers.php  languages, links, icons, automatic colours
 inc/page.php     puts a page together
 inc/admin.php    editor and translations
 inc/setup.php    the one-click setup and its texts (content.json)
+inc/soon.php     the coming soon page
 inc/updates.php  looks on GitHub for new versions
 src/             source of the styles (Tailwind) and the editor script. Run "npm install" and "npm run build" in src after changing them.
 
 Icons: Phosphor Icons, MIT licence (icons/LICENSE.txt). Font: Familjen Grotesk, SIL Open Font License.
 
 == Changelog ==
+
+= 1.2.0 =
+* Coming soon page, to switch on and off on the Dashboard.
+* The page in the portrait turns the right way.
 
 = 1.1.2 =
 * The lesson timeline comes in block by block, with a short pause between the blocks.

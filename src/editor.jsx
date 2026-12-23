@@ -116,9 +116,9 @@ function Field({f,a,set}){
   const hint=help&&type!=='l'?<small>{help}</small>:null;
   if(type==='l')return <List f={f} rows={a[k]||[]} set={x=>set({[k]:x})} />;
   if(type==='i')return <IconField label={label} value={v} onChange={x=>set({[k]:x})} />;
-  if(type==='b')return <fieldset className="lcf lcf-two"><legend className="lcf-l">{label}{hint}</legend>
-    <label><em>English</em><One lang="en" spellCheck value={v} onChange={x=>set({[k]:x})} /></label>
-    <label><em>Dutch</em><One lang="nl" spellCheck value={a[k+'Nl']??''} onChange={x=>set({[k+'Nl']:x})} /></label></fieldset>;
+  if(type==='b'||type==='B')return <fieldset className="lcf lcf-two"><legend className="lcf-l">{label}{hint}</legend>
+    <label><em>English</em><One long={type==='B'} lang="en" spellCheck value={v} onChange={x=>set({[k]:x})} /></label>
+    <label><em>Dutch</em><One long={type==='B'} lang="nl" spellCheck value={a[k+'Nl']??''} onChange={x=>set({[k+'Nl']:x})} /></label></fieldset>;
   if(type==='m')return <div className="lcf"><span className="lcf-l">{label}{hint}</span><div className="lcf-row">
     {v&&<img src={v} alt="" />}<MediaUploadCheck><MediaUpload allowedTypes={['image']} onSelect={m=>set({[k]:m.sizes?.large?.url||m.url})} render={({open})=><button type="button" className="lcf-b" onClick={open}>{v?'Other photo':'Choose photo'}</button>} /></MediaUploadCheck>
     {v&&<button type="button" className="lcf-b" onClick={()=>set({[k]:''})}>Use the drawing</button>}</div></div>;
@@ -146,8 +146,8 @@ function List({f,rows,set}){
 const Links=()=><datalist id="lc-links">{LC.links.map(([u,t])=><option key={u} value={u}>{t}</option>)}<option value="#contact">Contact, at the bottom of every page</option></datalist>;
 
 /* ---------- Every block ---------- */
-const said=(f,a)=>f[1]==='l'?!f.quiet&&(a[f[0]]||[]).some(r=>f.fields.some(g=>'tTbl'.includes(g[1])&&said(g,r))):!!(a[f[0]]||a[f[0]+'Nl']);
-const filled=(b,a)=>{const own=b.fields.filter(f=>'tTbl'.includes(f[1]));return !own.length||own.some(f=>said(f,a))};
+const said=(f,a)=>f[1]==='l'?!f.quiet&&(a[f[0]]||[]).some(r=>f.fields.some(g=>'tTbBl'.includes(g[1])&&said(g,r))):!!(a[f[0]]||a[f[0]+'Nl']);
+const filled=(b,a)=>{const own=b.fields.filter(f=>'tTbBl'.includes(f[1]));return !own.length||own.some(f=>said(f,a))};
 const Colour=({b,a,set})=>b.tone&&b.tone!=='hero'&&!b.only?<InspectorControls><PanelBody title="Colour"><SelectControl __nextHasNoMarginBottom __next40pxDefaultSize label="Colour of this section" value={a.color} onChange={color=>set({color})} options={Object.entries(LC.tones).map(([value,label])=>({value,label}))} help="Automatic picks a colour that differs from the sections above and below. If you choose one yourself, the neighbours adapt." /></PanelBody></InspectorControls>:null;
 // While you type in a box, the keys belong to that box: Ctrl+A, Backspace and paste must not touch the whole page. Saving and undo still work
 const guard=e=>{

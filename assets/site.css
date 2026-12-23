@@ -29,6 +29,7 @@
   --color-white: #fff;
   --spacing: .25rem;
   --container-md: 28rem;
+  --container-lg: 32rem;
   --container-xl: 36rem;
   --container-2xl: 42rem;
   --container-3xl: 48rem;
@@ -86,6 +87,8 @@
   --color-ember: #ff6a42;
   --text-hero: min(39vw, 250px);
   --text-hero-wide: clamp(150px, 20.5vw, 310px);
+  --text-soon: min(39vw, 250px, 30svh);
+  --text-soon-wide: min(clamp(150px, 20.5vw, 310px), 34svh);
   --text-sheet: min(15.4vw, 8.2svh, 84px);
   --ease-out-soft: cubic-bezier(.2, .9, .2, 1);
   --ease-grow: cubic-bezier(.6, 0, .2, 1);
@@ -542,6 +545,10 @@ button, input:where([type="button"], [type="reset"], [type="submit"]) {
   margin-top: calc(var(--spacing) * 6);
 }
 
+.mt-7 {
+  margin-top: calc(var(--spacing) * 7);
+}
+
 .mt-8 {
   margin-top: calc(var(--spacing) * 8);
 }
@@ -747,6 +754,14 @@ button, input:where([type="button"], [type="reset"], [type="submit"]) {
   min-height: calc(var(--spacing) * 12);
 }
 
+.min-h-64 {
+  min-height: calc(var(--spacing) * 64);
+}
+
+.min-h-\[calc\(100svh-var\(--adm\)\)\] {
+  min-height: calc(100svh - var(--adm));
+}
+
 .w-1\/2 {
   width: 50%;
 }
@@ -801,6 +816,10 @@ button, input:where([type="button"], [type="reset"], [type="submit"]) {
 
 .max-w-7xl {
   max-width: var(--container-7xl);
+}
+
+.max-w-80 {
+  max-width: calc(var(--spacing) * 80);
 }
 
 .max-w-96 {
@@ -871,6 +890,10 @@ button, input:where([type="button"], [type="reset"], [type="submit"]) {
 
 .grid-cols-\[auto_1fr\] {
   grid-template-columns: auto 1fr;
+}
+
+.grid-rows-\[auto_1fr\] {
+  grid-template-rows: auto 1fr;
 }
 
 .flex-col {
@@ -1197,6 +1220,10 @@ button, input:where([type="button"], [type="reset"], [type="submit"]) {
   padding-top: calc(var(--spacing) * 8);
 }
 
+.pt-10 {
+  padding-top: calc(var(--spacing) * 10);
+}
+
 .pt-11 {
   padding-top: calc(var(--spacing) * 11);
 }
@@ -1302,6 +1329,10 @@ button, input:where([type="button"], [type="reset"], [type="submit"]) {
 
 .text-sheet {
   font-size: var(--text-sheet);
+}
+
+.text-soon {
+  font-size: var(--text-soon);
 }
 
 .leading-none {
@@ -1989,6 +2020,10 @@ button, input:where([type="button"], [type="reset"], [type="submit"]) {
     width: auto;
   }
 
+  .md\:max-w-lg {
+    max-width: var(--container-lg);
+  }
+
   .md\:max-w-md {
     max-width: var(--container-md);
   }
@@ -2007,6 +2042,10 @@ button, input:where([type="button"], [type="reset"], [type="submit"]) {
 
   .md\:grid-cols-\[55fr_45fr\] {
     grid-template-columns: 55fr 45fr;
+  }
+
+  .md\:grid-rows-1 {
+    grid-template-rows: repeat(1, minmax(0, 1fr));
   }
 
   .md\:grid-rows-subgrid {
@@ -2033,12 +2072,20 @@ button, input:where([type="button"], [type="reset"], [type="submit"]) {
     align-self: center;
   }
 
+  .md\:py-24 {
+    padding-block: calc(var(--spacing) * 24);
+  }
+
   .md\:pt-16 {
     padding-top: calc(var(--spacing) * 16);
   }
 
   .md\:pt-24 {
     padding-top: calc(var(--spacing) * 24);
+  }
+
+  .md\:pt-28 {
+    padding-top: calc(var(--spacing) * 28);
   }
 
   .md\:pt-30 {
@@ -2086,6 +2133,10 @@ button, input:where([type="button"], [type="reset"], [type="submit"]) {
     font-size: var(--text-hero-wide);
   }
 
+  .md\:text-soon-wide {
+    font-size: var(--text-soon-wide);
+  }
+
   @supports (width: round(down, 1%, 1px)) {
     .md\:supports-\[width\:round\(down\,1\%\,1px\)\]\:grid-cols-\[round\(down\,55\%\,1px\)_minmax\(0\,1fr\)\] {
       grid-template-columns: round(down, 55%, 1px) minmax(0, 1fr);
@@ -2125,6 +2176,10 @@ button, input:where([type="button"], [type="reset"], [type="submit"]) {
 
   .lg\:mt-8 {
     margin-top: calc(var(--spacing) * 8);
+  }
+
+  .lg\:mt-9 {
+    margin-top: calc(var(--spacing) * 9);
   }
 
   .lg\:mb-12 {
@@ -2257,6 +2312,10 @@ button, input:where([type="button"], [type="reset"], [type="submit"]) {
 
   .xl\:w-2\/3 {
     width: 66.6667%;
+  }
+
+  .xl\:w-3\/4 {
+    width: 75%;
   }
 
   .xl\:gap-x-5 {

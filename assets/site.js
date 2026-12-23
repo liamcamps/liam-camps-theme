@@ -71,9 +71,10 @@ else{
 // Portrait: he blinks (theme.css), turns a page now and then, and his eyes follow the mouse
 const portrait=document.querySelector('[data-portrait]'), leaf=portrait?.querySelector('[data-leaf]'), eyes=portrait?.querySelector('[data-eyes]');
 let turning;
+// He faces us, so his right-hand page is on our left: the page turns from left to right
 function turnPage(){
   if(calm()||turning?.playState==='running')return;
-  turning=leaf.animate([{opacity:1,fill:'#fff',transform:'skewY(0deg) scaleX(1)'},{opacity:1,fill:'#ffd3de',transform:'skewY(-24deg) scaleX(.72)',offset:.28},{opacity:1,fill:'#ffb8cc',transform:'skewY(0deg) scaleX(.02)',offset:.5},{opacity:1,fill:'#ffd3de',transform:'skewY(24deg) scaleX(-.72)',offset:.72},{opacity:1,fill:'#fff',transform:'skewY(0deg) scaleX(-1)'}],{duration:900,easing:'ease-in-out'});
+  turning=leaf.animate([{opacity:1,fill:'#fff',transform:'skewY(0deg) scaleX(-1)'},{opacity:1,fill:'#ffd3de',transform:'skewY(24deg) scaleX(-.72)',offset:.28},{opacity:1,fill:'#ffb8cc',transform:'skewY(0deg) scaleX(-.02)',offset:.5},{opacity:1,fill:'#ffd3de',transform:'skewY(-24deg) scaleX(.72)',offset:.72},{opacity:1,fill:'#fff',transform:'skewY(0deg) scaleX(1)'}],{duration:900,easing:'ease-in-out'});
 }
 if(leaf){
   portrait.addEventListener('click',turnPage);

@@ -7,4 +7,5 @@
 {"fontFamily":"Familjen Grotesk","fontWeight":"400 700","fontStyle":"normal","fontDisplay":"swap","src":["file:./assets/fonts/familjen-grotesk-latin-ext-wght-normal.woff2"],"unicodeRange":"U+0100-0130,U+0132-0151,U+0154-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF"}]}]},
 "spacing":{"padding":false,"margin":false,"blockGap":null}},
 "styles":{"spacing":{"blockGap":"0"},"typography":{"fontFamily":"var(--wp--preset--font-family--familjen)"},"elements":{"link":{"color":{"text":"inherit"},"typography":{"textDecoration":"none"}}}},
+"customTemplates":[{"name":"coming-soon","title":"Coming soon","postTypes":[]}],
 "templateParts":[{"name":"header","title":"Menu","area":"header"},{"name":"footer","title":"Footer","area":"footer"}]}

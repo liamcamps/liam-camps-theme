@@ -114,14 +114,29 @@ function lc_render($name, $a, $inner = '') {
 	$f = 'lc_block_' . str_replace('-', '_', $name);
 	return $f($a, $inner);
 }
-function lc_block_hero($a) {
-	$rise = ''; $word = $a['hello'] !== '' ? $a['hello'] : 'Hello';
+// The large word whose letters rise one after the other
+function lc_word($word, $size = 'text-hero md:text-hero-wide') {
+	$rise = '';
 	foreach (mb_str_split($word) as $i => $c) $rise .= '<span data-rise class="animate-rise whitespace-pre" style="animation-delay:' . $i * .07 . 's">' . esc_html($c) . '</span>';
-	$photo = $a['photo'] ? '<img src="' . esc_url($a['photo']) . '" alt="' . esc_attr(get_bloginfo('name')) . '" class="absolute inset-0 size-full object-cover">' : file_get_contents(get_theme_file_path('assets/portrait.svg'));
+	return '<h1 lang="en" class="-ml-1 leading-none font-bold tracking-tighter outline-none ' . $size . '"' . (mb_strlen($word) > 5 ? ' style="font-size:min(' . round(195 / mb_strlen($word), 1) . 'vw,' . round(1250 / mb_strlen($word)) . 'px)"' : '') . '><span class="sr-only">' . esc_html($word) . '</span><span aria-hidden="true" class="flex overflow-y-clip">' . $rise . '</span></h1>';
+}
+function lc_portrait($photo, $class) {
+	$in = $photo ? '<img src="' . esc_url($photo) . '" alt="' . esc_attr(get_bloginfo('name')) . '" class="absolute inset-0 size-full object-cover">' : file_get_contents(get_theme_file_path('assets/portrait.svg'));
+	return '<div data-portrait class="relative cursor-pointer overflow-hidden rounded-t-full bg-flame portrait ' . $class . '">' . $in . '</div>';
+}
+function lc_block_hero($a) {
 	return '<div data-hero class="grid md:min-h-140 xl:min-h-160 2xl:min-h-190 md:grid-cols-[55fr_45fr] md:supports-[width:round(down,1%,1px)]:grid-cols-[round(down,55%,1px)_minmax(0,1fr)]">
-	<section data-block class="tone-pink relative flex flex-col items-start justify-center px-(--pad) pt-24 pb-11 md:pr-6 md:pb-10 md:pl-(--edge)">' . lc_bar() . '<h1 lang="en" class="-ml-1 text-hero leading-none font-bold tracking-tighter outline-none md:text-hero-wide"' . (mb_strlen($word) > 5 ? ' style="font-size:min(' . round(195 / mb_strlen($word), 1) . 'vw,' . round(1250 / mb_strlen($word)) . 'px)"' : '') . '><span class="sr-only">' . esc_html($word) . '</span><span aria-hidden="true" class="flex overflow-y-clip">' . $rise . '</span></h1>'
+	<section data-block class="tone-pink relative flex flex-col items-start justify-center px-(--pad) pt-24 pb-11 md:pr-6 md:pb-10 md:pl-(--edge)">' . lc_bar() . lc_word($a['hello'] !== '' ? $a['hello'] : 'Hello')
 		. (lc_has($a, 'text') ? '<p class="mt-5 lg:mt-8 max-w-xl text-xl md:text-2xl lg:text-3xl leading-snug text-balance">' . lc_t($a, 'text') . '</p>' : '') . lc_btn($a, 'mt-8') . '</section>
-	<div data-block class="' . (($a['autoTone'] ?? '') === 'last' ? 'tone-paper' : 'tone-field') . ' relative flex justify-center px-6 pt-11 md:pt-24 md:max-xl:tone-pink">' . lc_bar() . '<div data-portrait class="relative aspect-4/5 w-3/4 max-w-96 cursor-pointer overflow-hidden rounded-t-full bg-flame md:aspect-auto md:w-5/6 md:max-w-md xl:w-2/3 portrait">' . $photo . '</div></div></div>';
+	<div data-block class="' . (($a['autoTone'] ?? '') === 'last' ? 'tone-paper' : 'tone-field') . ' relative flex justify-center px-6 pt-11 md:pt-24 md:max-xl:tone-pink">' . lc_bar() . lc_portrait($a['photo'], 'aspect-4/5 w-3/4 max-w-96 md:aspect-auto md:w-5/6 md:max-w-md xl:w-2/3') . '</div></div>';
+}
+// The coming soon page: the opening of the site, filling the whole screen. No menu, only the logo and the languages
+function lc_block_soon($a) {
+	$bar = fn($again) => lc_quiet() ? '' : '<div data-clip' . ($again ? ' aria-hidden="true"' : '') . ' class="pointer-events-none absolute inset-0 z-10 [clip-path:inset(0)]"><div class="gutter pointer-events-auto fixed inset-x-0 top-(--adm) h-(--bar) bg-f text-t"><div class="mx-auto flex h-full max-w-7xl items-center gap-5">' . lc_home_link() . lc_switch('flex text-sm font-medium', 'h-10 w-11') . '</div></div></div>';
+	return '<div class="grid min-h-[calc(100svh-var(--adm))] grid-rows-[auto_1fr] md:grid-cols-[55fr_45fr] md:grid-rows-1 md:supports-[width:round(down,1%,1px)]:grid-cols-[round(down,55%,1px)_minmax(0,1fr)]">
+	<section data-block class="tone-pink relative flex flex-col items-start justify-center px-(--pad) pt-22 pb-10 md:py-24 md:pr-6 md:pl-(--edge)">' . $bar(false) . lc_word($a['word'] !== '' ? $a['word'] : 'Soon', 'text-soon md:text-soon-wide')
+		. (lc_has($a, 'text') ? '<p class="mt-4 lg:mt-8 max-w-xl text-xl md:text-2xl lg:text-3xl leading-snug text-balance">' . lc_t($a, 'text') . '</p>' : '') . lc_btn($a, 'mt-7 lg:mt-9') . '</section>
+	<div data-block class="tone-field relative flex justify-center px-6 pt-10 md:pt-28">' . $bar(true) . lc_portrait($a['photo'], 'min-h-64 w-3/4 max-w-80 md:w-5/6 md:max-w-lg xl:w-3/4') . '</div></div>';
 }
 function lc_block_page_header($a) { return lc_head($a, 'pink', lc_lead($a) . (lc_has($a, 'note') ? '<p class="mt-5 max-w-xl text-base">' . lc_t($a, 'note') . '</p>' : ''), $a['icon']); }
 function lc_block_statement($a) {

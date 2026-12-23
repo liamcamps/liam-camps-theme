@@ -41,7 +41,7 @@ add_action('wp_head', function () {
 	if ($text) echo '<meta name="description" content="' . esc_attr(wp_strip_all_tags($text)) . "\">\n";
 	if (!has_site_icon()) echo '<link rel="icon" type="image/svg+xml" href="' . esc_url(get_theme_file_uri('assets/favicon.svg')) . "\">\n";
 	// Must run before the page shows: the icon that travels from one page to the next
-	echo '<script>' . file_get_contents(get_theme_file_path('assets/head.js')) . "</script>\n<link rel=\"expect\" href=\"#contact\" blocking=\"render\">\n";
+	echo '<script>' . file_get_contents(get_theme_file_path('assets/head.js')) . "</script>\n" . (lc_soon_shows() ? '' : "<link rel=\"expect\" href=\"#contact\" blocking=\"render\">\n");
 	echo "<noscript><style>[data-time] li{clip-path:none!important}</style></noscript>\n";
 }, 2);
 add_filter('document_title_parts', function ($t) { if (($t['tagline'] ?? '') === 'English teacher specialised in didactics') $t['tagline'] = lc_two($t['tagline'], 'docent Engels, gespecialiseerd in didactiek'); return $t; });
