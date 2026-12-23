@@ -21,7 +21,7 @@
 <g fill="none" stroke="#7d1735" stroke-width="4.500" stroke-linecap="round"><path d="M145 157C142 139 153 123 175 115"/><path d="M176 153C173 136 186 121 210 114"/><path d="M208 151C207 135 220 123 240 118"/><path d="M241 151C242 139 250 131 262 130"/></g>
 <!-- features -->
 <g fill="none" stroke="#3d0717" stroke-linecap="round"><path d="M142 204Q162 192 182 202M220 202Q240 192 260 204" stroke-width="8"/><path d="M172 314Q201 336 231 312" stroke-width="7"/></g>
-<g fill="#fff" fill-opacity=".35" stroke="#3d0717" stroke-width="6.500"><rect x="136" y="218" width="54" height="44" rx="16"/><rect x="212" y="218" width="54" height="44" rx="16"/><path d="M190 234Q201 226 212 234M136 234L111 229.500M266 234L289 229.500" fill="none" stroke-linecap="round"/></g>
+<g fill="#fff" fill-opacity=".35" stroke="#3d0717" stroke-width="6.500"><rect x="136" y="218" width="54" height="44" rx="16"/><rect x="212" y="218" width="54" height="44" rx="16"/><path d="M190 234Q201 226 212 234M136 234L118 230.500M266 234L282 230.500" fill="none" stroke-linecap="round"/></g>
 <g data-eyes class="transition-transform duration-200 ease-out"><circle class="origin-center animate-blink [transform-box:fill-box]" cx="165" cy="241" r="7" fill="#3d0717"/><circle class="origin-center animate-blink [transform-box:fill-box]" cx="237" cy="241" r="7" fill="#3d0717"/></g>
 <g transform="translate(0 16)">
 <!-- open book, seen from the front cover -->

@@ -19,7 +19,7 @@ Icons: Phosphor Icons, MIT licence (icons/LICENSE.txt). Font: Familjen Grotesk, 
 
 == Changelog ==
 
-= 1.2.3 =
+= 1.2.4 =
 * Portrait: glasses rest on the ears, fingers line up with the hands, collar and its shadow fit the neck and shoulders.
 
 = 1.2.1 =
