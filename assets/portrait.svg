@@ -1,0 +1,37 @@
+<svg viewBox="6 62 388 478" aria-hidden="true" preserveAspectRatio="xMidYMax meet">
+<defs><clipPath id="face"><path d="M118 176V240C108 312 152 354 200 354S292 312 282 240V176C282 116 118 116 118 176Z"/></clipPath></defs>
+<!-- t-shirt and neck -->
+<path d="M120 384C150 372 160 368 160 360H240C240 368 250 372 280 384L292 560H108Z" fill="#fff"/>
+<path d="M200 366H240C240 368 250 372 280 384L292 560H200Z" fill="#ffe0e8"/>
+<path d="M148 300H252V376C252 412 148 412 148 376Z" fill="#ffb8cc"/>
+<path d="M148 328C168 354 184 362 200 362V403C234 403 252 394 252 376V300H148Z" fill="#ee86a3"/>
+<path d="M144 374C146 424 254 424 256 374" fill="none" stroke="#ffb8cc" stroke-width="7"/>
+<!-- open shirt with collar -->
+<path d="M-40 560C-38 456 16 410 104 384L146 358L160 404C148 452 140 505 138 560Z" fill="#7d1735"/><path d="M 440.0 560 C 438.0 456 384.0 410 296.0 384 L 254.0 358 L 240.0 404 C 252.0 452 260.0 505 262.0 560 Z" fill="#690f2a"/>
+<path d="M104 384L121 446L164 410L160 404Z" fill="#5a0d24"/><path d="M 296.0 384 L 279.0 446 L 236.0 410 L 240.0 404 Z" fill="#4a0a1d"/>
+<path d="M147 346C142 362 124 375 104 383L118 438L161 403C152 388 147 366 147 346Z" fill="#a3324f"/><path d="M 253.0 346 C 258.0 362 276.0 375 296.0 383 L 282.0 438 L 239.0 403 C 248.0 388 253.0 366 253.0 346 Z" fill="#8c1f40"/>
+<!-- head -->
+<ellipse cx="116" cy="248" rx="17" ry="25" fill="#ffb8cc"/><ellipse cx="284" cy="248" rx="17" ry="25" fill="#ee86a3"/>
+<g clip-path="url(#face)"><path d="M100 100H300V360H100Z" fill="#ffb8cc"/><path d="M202 100V236L189 276Q189 285 202 285V360H300V100Z" fill="#ee86a3"/>
+<!-- short sides and stubble -->
+<path d="M110 150H134C130 176 132 200 126 226H110ZM290 150H266C270 176 268 200 274 226H290Z" fill="#7d1735"/>
+<path d="M100 222H124C126 262 134 284 150 294C168 300 180 292 201 291C222 292 234 300 252 294C268 284 274 262 276 222H300V360H100Z" fill="#7d1735" opacity=".3"/></g>
+<!-- hair, swept up and to the side -->
+<path d="M118 196C113 180 112 156 121 138C132 114 160 99 196 100C234 93 266 104 276 128C286 146 286 172 282 196C279 180 273 168 262 161C230 167 198 161 174 166C150 168 127 178 118 196Z" fill="#3d0717"/>
+<g fill="none" stroke="#7d1735" stroke-width="4.500" stroke-linecap="round"><path d="M145 157C142 139 153 123 175 115"/><path d="M176 153C173 136 186 121 210 114"/><path d="M208 151C207 135 220 123 240 118"/><path d="M241 151C242 139 250 131 262 130"/></g>
+<!-- features -->
+<g fill="none" stroke="#3d0717" stroke-linecap="round"><path d="M142 204Q162 192 182 202M220 202Q240 192 260 204" stroke-width="8"/><path d="M172 314Q201 336 231 312" stroke-width="7"/></g>
+<g fill="#fff" fill-opacity=".35" stroke="#3d0717" stroke-width="6.500"><rect x="136" y="218" width="54" height="44" rx="16"/><rect x="212" y="218" width="54" height="44" rx="16"/><path d="M190 234Q201 226 212 234M136 234L118 230M266 234L282 230" fill="none"/></g>
+<g data-eyes class="transition-transform duration-200 ease-out"><circle class="origin-center animate-blink [transform-box:fill-box]" cx="165" cy="241" r="7" fill="#3d0717"/><circle class="origin-center animate-blink [transform-box:fill-box]" cx="237" cy="241" r="7" fill="#3d0717"/></g>
+<g transform="translate(0 16)">
+<!-- open book, seen from the front cover -->
+<path d="M96 452C130 440 176 442 200 454C224 442 270 440 304 452V470H96Z" fill="#fff"/>
+<path data-leaf class="opacity-0 [transform-origin:200px_462px]" d="M200 454C224 442 270 440 304 452V500H200Z" fill="#fff"/>
+<path d="M86 458C126 448 174 450 200 464V580H86Z" fill="#ff4f22"/><path d="M314 458C274 448 226 450 200 464V580H314Z" fill="#dd3a10"/>
+<path d="M194 461L200 464L206 461V562H194Z" fill="#3d0717"/>
+<path d="M112 486L172 488V498L112 496ZM112 506L150 507V517L112 516Z" fill="#fff"/>
+<!-- hands -->
+<g stroke-linecap="round" stroke-width="17" fill="none"><path d="M78 498H106M76 516H110M78 534H106" stroke="#ffb8cc"/><path d="M322 498H294M324 516H290M322 534H294" stroke="#ee86a3"/></g>
+<path d="M50 560C46 520 58 490 84 490V560Z" fill="#ffb8cc"/><path d="M350 560C354 520 342 490 316 490V560Z" fill="#ee86a3"/>
+</g>
+</svg>

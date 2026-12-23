@@ -1,0 +1,17 @@
+=== Liam Camps ===
+Requires at least: 6.9
+Requires PHP: 8.1
+License: GPLv2 or later
+
+Block theme for an English teacher's portfolio, in English and Dutch (with the free Polylang plugin).
+
+inc/schema.php   every block and its boxes
+inc/render.php   what every block looks like
+inc/helpers.php  languages, links, icons, automatic colours
+inc/page.php     puts a page together
+inc/admin.php    editor and translations
+inc/setup.php    the one-click setup and its texts (content.json)
+inc/updates.php  looks on GitHub for new versions
+src/             source of the styles (Tailwind) and the editor script. Run "npm install" and "npm run build" in src after changing them.
+
+Icons: Phosphor Icons, MIT licence (icons/LICENSE.txt). Font: Familjen Grotesk, SIL Open Font License.

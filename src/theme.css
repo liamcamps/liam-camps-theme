@@ -1,0 +1,149 @@
+@import "tailwindcss/theme.css";
+@import "tailwindcss/preflight.css";
+@import "tailwindcss/utilities.css" source(none);
+@source "../inc";
+@source "../assets/*.svg";
+@source "../assets/site.js";
+@source inline("tone-{pink,paper,flame,field}");
+
+/* Theme: colours, type and breakpoints of liamcamps.nl */
+@theme {
+  --font-sans: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
+
+  --color-wine: #3d0717;
+  --color-berry: #7d1735;
+  --color-flame: #ff4f22;
+  --color-blush: #ffe0e8;
+  --color-pink: light-dark(#ffb8cc, #f3a5bc);
+  --color-field: light-dark(#5a0d24, #4a0a1d);
+  --color-paper: light-dark(#ffffff, #1f050d);
+  --color-ink: light-dark(#3d0717, #ffe6ec);
+  --color-line: light-dark(#3d0717, #8a4257);
+  --color-night: light-dark(#3d0717, #5a0d24); /* first step of a timeline */
+  --color-tint: light-dark(#ffe0e8, #4a0a1d);  /* example sentences in articles */
+  --color-rose: light-dark(#5a0d24, #f3a5bc);  /* icons in the lesson list */
+  --color-ember: #ff6a42;                      /* large apostrophe in the phone menu */
+
+  --breakpoint-*: initial;
+  --breakpoint-sm: 561px;
+  --breakpoint-md: 861px;   /* full menu instead of the menu button */
+  --breakpoint-lg: 1200px;  /* lesson timelines side by side */
+  --breakpoint-xl: 1240px;  /* two-colour opening */
+  --breakpoint-2xl: 1536px;
+
+  /* Only sizes that depend on the screen; all other text uses Tailwind's own steps */
+  --text-hero: min(39vw, 250px);
+  --text-hero-wide: clamp(150px, 20.5vw, 310px);
+  --text-sheet: min(15.4vw, 8.2svh, 84px);
+
+  --ease-out-soft: cubic-bezier(.2, .9, .2, 1);
+  --ease-grow: cubic-bezier(.6, 0, .2, 1);
+
+  /* Animations. Everything stands still when someone has turned motion off (see the base layer) */
+  --animate-rise: rise .8s var(--ease-out-soft) both;
+  --animate-blink: blink 6s 2s infinite;
+  --animate-hop: hop .6s both;
+  --animate-drive: drive .7s ease-in-out;
+  --animate-turn: turn .6s ease-in-out;
+  --animate-shake: shake .45s linear;
+  --animate-swing: swing .7s ease-out;
+  --animate-pop: pop .5s ease-out;
+  --animate-look: look .8s ease-in-out;
+  @keyframes rise { from { transform: translateY(108%); } }
+  @keyframes blink { 0%, 95%, 100% { transform: none; } 97.5% { transform: scaleY(.2); } }
+  @keyframes hop { 0%, 100% { transform: none; } 12% { transform: scaleY(.75); } 45% { transform: translateY(-52px) rotate(24deg); } 78% { transform: scale(1.1, .8); } 90% { transform: translateY(-8px); } }
+  @keyframes drive { 30% { transform: translateX(-6%) rotate(-2deg); } 70% { transform: translateX(10%) rotate(1deg); } }
+  @keyframes turn { 35% { transform: rotate(-28deg); } 70% { transform: rotate(14deg); } }
+  @keyframes shake { 20%, 60% { transform: translate(-3%, 2%); } 40%, 80% { transform: translate(3%, -2%); } }
+  @keyframes swing { 25% { transform: rotate(12deg); } 55% { transform: rotate(-8deg); } 80% { transform: rotate(4deg); } }
+  @keyframes pop { 40% { transform: scale(1.14); } 75% { transform: scale(.97); } }
+  @keyframes look { 25% { transform: translate(-7%, -5%); } 60% { transform: translate(7%, -7%); } }
+}
+
+/* Icons with moving parts: gauge and flask */
+@keyframes needle { from { transform: rotate(-78deg); } 45% { transform: rotate(34deg); } }
+@keyframes bubble { 0%, 60% { opacity: 1; } 0% { transform: none; } 100% { opacity: 0; transform: translateY(-120px); } }
+@utility parts { --needle: needle; --bubble: bubble; }
+
+/* Phones held sideways */
+@custom-variant short (@media (max-height: 460px));
+
+/* These follow the block an element sits in */
+@theme inline {
+  --color-f: var(--f);       /* block colour */
+  --color-t: var(--t);       /* text colour */
+  --color-tone: var(--i2);   /* second tone of the icons */
+  --color-mark: var(--m);    /* apostrophe and full stop in the logo */
+  --color-dot: var(--dot);   /* menu button */
+  --color-v1: var(--v1);     /* first two forms of the verbs */
+  --color-v2: var(--v2);
+}
+
+/* Block palettes: class="tone-pink" sets background, text, icons, logo and menu button at once */
+@utility tone-pink { --c: light-dark(#ffffff, #ffe0e8); --ch: var(--color-flame); --v1: var(--color-berry); --v2: #fff; --f: var(--color-pink); --t: var(--color-wine); --i2: #fff; --m: var(--color-flame); --dot: var(--color-flame); --h: var(--color-flame); background: var(--f); color: var(--t); }
+@utility tone-paper { --c: light-dark(#ffe0e8, #ffe0e8); --ch: var(--color-flame); --v1: light-dark(#7d1735, #f3a5bc); --v2: var(--color-flame); --f: var(--color-paper); --t: var(--color-ink); --i2: light-dark(#ffb8cc, #a3324f); --m: var(--color-flame); --dot: var(--color-flame); --h: var(--color-flame); background: var(--f); color: var(--t); }
+@utility tone-flame { --c: #ffffff; --ch: #ffb8cc; --v1: #7d1735; --v2: #fff; --f: var(--color-flame); --t: var(--color-wine); --i2: #ffb8cc; --m: #fff; --dot: var(--color-wine); --h: #fff; background: var(--f); color: var(--t); }
+@utility tone-field { --c: #ffffff; --ch: var(--color-flame); --v1: var(--color-pink); --v2: var(--color-flame); --f: var(--color-field); --t: #fff; --i2: var(--color-flame); --m: var(--color-flame); --dot: var(--color-flame); --h: var(--color-flame); background: var(--f); color: var(--t); }
+
+/* Buttons: on hover a second colour slides up from the bottom. The label sits in the button twice,
+   so the text changes colour exactly along the rising line. Each palette picks its own fill colour (--h) */
+@utility cta {
+  position: relative; display: inline-flex; min-height: --spacing(12); background: var(--t); color: var(--f); font-weight: 700;
+  & > span { display: inline-flex; flex: 1; align-items: center; gap: --spacing(2.5); padding: --spacing(2.5) --spacing(6); }
+  & > span + span { position: absolute; inset: 0; background: var(--h); color: var(--color-wine); box-shadow: 0 0 0 .5px var(--h); clip-path: inset(100% 0 0); transition: clip-path .4s var(--ease-grow); }
+  &:focus-visible > span + span, &:active > span + span { clip-path: inset(-1px); }
+  @media (hover: hover) { &:hover > span + span { clip-path: inset(-1px); } }
+}
+
+/* Lesson cards on the homepage: white, and the same rising colour as the buttons */
+@utility card {
+  --i2: #ffb8cc; position: relative; isolation: isolate; background: var(--c); color: var(--color-wine);
+  &::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ch); box-shadow: 0 0 0 .5px var(--ch); clip-path: inset(100% 0 0); transition: clip-path .4s var(--ease-grow); }
+  &:focus-visible::before, &:active::before { clip-path: inset(-1px); }
+  @media (hover: hover) { &:hover::before { clip-path: inset(-1px); } }
+}
+
+/* The drawing fills its arch. (WordPress trips over a ">" inside a class name, so this one has its own) */
+@utility portrait { & > svg { position: absolute; inset: 0; width: 100%; height: 100%; } }
+@utility gutter { padding-inline: var(--pad); }
+/* A blank that still has to be filled in */
+@utility blank { @apply border-b-[.09em] border-current px-[.45em] font-normal leading-[1.15] whitespace-nowrap; }
+
+/* A list icon grows into the large icon of the page it opens */
+::view-transition-group(icon) { animation-duration: .5s; animation-timing-function: cubic-bezier(.6, 0, .2, 1); }
+::view-transition-group(thumb) { animation-duration: .32s; animation-timing-function: cubic-bezier(.6, 0, .2, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; }
+
+/* Base */
+  :root, :host { color-scheme: light dark; --adm: 0px; --bar: 72px; --pad: max(5vw, 16px); --edge: max(var(--pad), (100vw - var(--container-7xl)) / 2); @variant md { --bar: 64px; } }
+  :root[data-theme=light] { color-scheme: light; }
+  :root[data-theme=dark] { color-scheme: dark; }
+  * { min-width: 0; }
+  body { overflow-x: clip; overflow-wrap: break-word; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+
+/* WordPress toolbar for logged-in users */
+.admin-bar { --adm: 32px; }
+@media (max-width: 782px) { .admin-bar { --adm: 46px; } }
+@media (max-width: 600px) { .admin-bar { --adm: 0px; } }
+.skip-link.screen-reader-text:focus { background: var(--color-wine); color: #fff; }
+
+/* Text written in ordinary WordPress blocks: articles and free blocks */
+.lc-text > * + * { margin-top: --spacing(5); }
+.lc-text > :is(h2, h3, h4) { margin-top: --spacing(12); margin-bottom: --spacing(4); font-weight: 700; line-height: 1; letter-spacing: -.025em; text-wrap: balance; }
+.lc-text > :is(h2, h3, h4) + * { margin-top: 0; }
+.lc-text > :first-child { margin-top: 0; }
+.lc-text h2 { font-size: var(--text-2xl); @variant md { font-size: var(--text-3xl); } }
+.lc-text :is(h3, h4) { font-size: var(--text-2xl); }
+.lc-text a:not(.cta) { text-decoration: underline; text-underline-offset: 4px; }
+.lc-text > ul:not([class*=my-]) { list-style: disc; padding-left: 1.2em; }
+.lc-text > ol { list-style: decimal; padding-left: 1.4em; }
+.lc-text blockquote { border-left: 3px solid; padding-left: --spacing(5); }
+
+/* From one page to the next: a short cross-fade, and the icon you clicked grows into the large one */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+
+/* "Hello" has already risen during this visit */
+.lc-seen [data-rise] { animation: none; }

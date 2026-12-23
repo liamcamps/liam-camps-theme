@@ -1,0 +1,77 @@
+/* Editor only: the boxes to fill in, the icon picker, and text you type straight onto the page */
+.post-type-lesson .edit-post-visual-editor__post-title-wrapper, .post-type-post .edit-post-visual-editor__post-title-wrapper,
+.post-type-lesson .editor-visual-editor__post-title-wrapper, .post-type-post .editor-visual-editor__post-title-wrapper { display: none; }
+.post-type-page .editor-visual-editor__post-title-wrapper { margin: 0 !important; padding: 16px 5vw; }
+.post-type-page .editor-visual-editor__post-title-wrapper::before { content: "Name of this page, for the browser tab"; display: block; font: 400 14px/1.4 "Familjen Grotesk", Arial, sans-serif; color: #7d1735; }
+.post-type-page .editor-visual-editor__post-title-wrapper .editor-post-title { max-width: none !important; margin: 0 !important; font: 700 22px/1.3 "Familjen Grotesk", Arial, sans-serif; color: #3d0717; }
+.is-root-container > .wp-block { max-width: none !important; margin-block: 0 !important; }
+.is-root-container > .wp-block:not(.lcb):not(.wp-block-template-part):not(.wp-block-group):not(.wp-block-post-content) { padding-inline: 5vw; font-size: 20px; line-height: 1.6; }
+.lcb { font-family: "Familjen Grotesk", Arial, sans-serif; }
+.lcv { min-height: 40px; pointer-events: none; }
+
+.lcp { --l: #c9b3ba; margin: 0; padding: 24px max(24px, 5vw) 32px; background: #f6f1f3; color: #3d0717; font: 400 16px/1.45 "Familjen Grotesk", Arial, sans-serif; border-block: 2px solid #3d0717; }
+/* Stays in sight at the bottom of the screen while the preview changes above it */
+.lcp-dock { position: sticky; bottom: 0; z-index: 5; max-height: 52vh; overflow-y: auto; }
+.lcp h3 { margin: 0; font: 700 22px/1.2 "Familjen Grotesk", Arial, sans-serif; color: inherit; }
+.lcp > p { margin: 4px 0 20px; }
+.lcf { margin: 0 0 18px; padding: 0; border: 0; min-width: 0; }
+.lcf:last-child { margin-bottom: 0; }
+.lcf-l { display: block; padding: 0; margin-bottom: 6px; font-weight: 700; font-size: 16px; }
+.lcf-l small { margin-left: 8px; font-weight: 400; font-size: 14px; }
+.lcf-two { display: grid; gap: 8px 16px; }
+@media (min-width: 600px) { .lcf-two { grid-template-columns: 1fr 1fr; } }
+.lcf-two > legend { float: left; grid-column: 1 / -1; margin-bottom: -2px; }
+.lcf-two label { display: block; }
+.lcf-two em { display: block; font-style: normal; font-size: 14px; margin-bottom: 2px; }
+.lcf :is(input, textarea, select) { box-sizing: border-box; display: block; width: 100%; max-width: none; min-height: 44px; margin: 0; padding: 9px 12px; border: 1px solid #8d6a75; border-radius: 0; background: #fff; color: #3d0717; font: inherit; box-shadow: none; }
+.lcf textarea { resize: vertical; field-sizing: content; }
+.lcf :is(input, textarea, select, button):focus-visible { outline: 3px solid #ff4f22; outline-offset: 0; box-shadow: none; }
+.lcf-n input { width: 110px; }
+.lcf-row { display: flex; align-items: center; gap: 12px; }
+.lcf-row img { width: 72px; height: 72px; object-fit: cover; }
+.lcf-b { min-height: 44px; padding: 0 18px; border: 0; background: #3d0717; color: #fff; font: 700 16px "Familjen Grotesk", Arial, sans-serif; cursor: pointer; }
+.lcf-b:hover { background: #7d1735; }
+.lcf-icon { display: inline-flex; align-items: center; gap: 12px; min-height: 60px; padding: 6px 16px 6px 8px; border: 1px solid #8d6a75; background: #fff; color: #3d0717; font: inherit; cursor: pointer; }
+.lcf-icon svg { display: block; width: 44px; height: 44px; fill: currentColor; --i2: #ffb8cc; }
+.lcf-icon i { font-style: normal; text-decoration: underline; text-underline-offset: 3px; }
+
+.lcl ol { list-style: none; margin: 0 0 10px; padding: 0; }
+.lcl li { margin: 0 0 6px; background: #fff; border: 1px solid var(--l, #c9b3ba); }
+.lcl li.is-open { border-color: #3d0717; }
+.lcl-h { display: flex; align-items: center; }
+.lcl-h > button { flex: none; width: 44px; min-height: 44px; border: 0; background: none; color: #3d0717; font: 400 20px/1 Arial, sans-serif; cursor: pointer; }
+.lcl-h > button:hover { background: #ffe0e8; }
+.lcl-h > button:disabled { opacity: .3; cursor: default; background: none; }
+.lcl-h > .lcl-n { flex: 1; min-width: 0; padding: 10px 14px; text-align: left; font: 700 16px/1.35 "Familjen Grotesk", Arial, sans-serif; }
+.lcl-h > .lcf { flex: 1; margin: 0; padding: 8px 8px 8px 12px; }
+.lcl-h .lcf-l { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+.lcl-b { display: flex; flex-wrap: wrap; gap: 14px 20px; padding: 14px 14px 18px; border-top: 1px solid var(--l, #c9b3ba); }
+
+/* Text typed straight onto the page */
+.lcw { padding: 40px 5vw; }
+.lcw-paper { background: #fff; color: #3d0717; } .lcw-pink { background: #ffb8cc; color: #3d0717; } .lcw-flame { background: #ff4f22; color: #3d0717; } .lcw-field { background: #5a0d24; color: #fff; }
+.lcw .lc-text { max-width: 48rem; font: 400 20px/1.625 "Familjen Grotesk", Arial, sans-serif; }
+.lcw-art { border-top: 1px solid #c9b3ba; }
+.lcw-art .lc-text { max-width: 42rem; margin-inline: auto; }
+.lcw .lc-text > * { margin-block: 0; margin-inline: 0; max-width: none; }
+.lcw .lc-text > * + * { margin-top: 20px; }
+.lcw .lc-text :is(h2, h3, h4) { font: 700 30px/1.05 "Familjen Grotesk", Arial, sans-serif; letter-spacing: -.025em; color: inherit; }
+.lcw .lc-text > * + :is(h2, h3, h4) { margin-top: 48px; margin-bottom: 16px; }
+.lcw .lc-text :is(h3, h4) { font-size: 24px; }
+.lcw .lc-text a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+.lcw .lcp { padding: 20px; }
+
+/* Icon picker */
+.lci .components-modal__content { display: flex; flex-direction: column; }
+.lci-top { display: grid; grid-template-columns: 1fr minmax(150px, 220px); gap: 12px; align-items: start; }
+.lci-count { margin: 12px 0 8px; }
+.lci-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 4px; }
+.lci-grid button { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 6px; border: 2px solid transparent; background: none; color: #3d0717; font: inherit; font-size: 12px; line-height: 1.25; text-align: center; cursor: pointer; content-visibility: auto; contain-intrinsic-size: 104px 104px; }
+.lci-grid svg { width: 48px; height: 48px; fill: currentColor; --i2: #ffb8cc; flex: none; }
+.lci-grid button:hover { background: #ffe0e8; }
+.lci-grid button:is([aria-pressed=true], :focus-visible) { border-color: #ff4f22; outline: 0; }
+
+.lcl-b > .lcf { margin: 0; flex: none; }
+.lcl-b > :is(.lcf-two, .lcl, .lcf-wide) { flex: 1 1 100%; }
+.lcl-b > .lcf > select { width: 180px; }
+.lcl-b > .lcf:has(> input:not([type=number])) { flex: 1 1 260px; }
